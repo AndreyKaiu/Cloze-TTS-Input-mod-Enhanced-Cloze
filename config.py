@@ -98,7 +98,7 @@ def _general_tab(conf_window: ConfigWindow) -> None:
     txtAuthors = """
     <p>
     Author of the addon modification: <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
-    Addon version: 1.14, date: 2026-07-15<br>
+    Addon version: 1.15, date: 2026-08-02<br>
     <br>
     See my other addons and decks here: <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
     <br>

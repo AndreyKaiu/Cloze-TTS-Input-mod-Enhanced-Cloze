@@ -1,8 +1,79 @@
 <div class="back">
+<div class="card-box">
+
 {{FrontSide}}
+
+<p style="display: none;">[sound:_05s.mp3]</p>
+
+<div id="all-section">
+    {{#Note}}
+    <div id="note-section" class="divcenter">
+        <div id="note-header" class="header header-red" onclick="showNextElement(this)">
+            Note:
+        </div>
+        <div id="note" class="content" style="display:none">
+            {{edit:Note}}
+        </div>
+    </div>
+    
+    <p style="margin: 5.5px; padding-bottom: 5px;"></p>
+    {{/Note}}
+
+    {{#Mnemonics}}
+    <div id="mnemonics-section" class="divcenter">
+        <div id="mnemonics-header" class="header header-green" onclick="showNextElement(this)">
+            Mnemonics:
+        </div>
+        <div id="mnemonics" class="content" style="display:none">
+            {{edit:Mnemonics}}
+        </div>
+    </div>
+    
+    <p style="margin: 5.5px; padding-bottom: 5px;"></p>
+    {{/Mnemonics}}
+
+    {{#Extra}}
+    <div id="extra-section" class="divcenter">
+        <div id="extra-header" class="header header-yellow" onclick="showNextElement(this)">
+            Extra:
+        </div>
+        <div id="extra" class="content" style="display:none">                
+            {{edit:Extra}}                
+        </div>
+    </div>
+    
+    <p style="margin: 5.5px; padding-bottom: 5px;"></p>
+    {{/Extra}}
+    
+        
+    <div id="info-section" class="divcenter"> 
+        <div id="info-header" class="header header-blue" onclick="showNextElement(this)">
+            <b>Deck</b> & <i>Tags</i>: 
+        </div>
+         <div id="info" style="display:none">
+            <div class="content">
+                <b>{{Deck}}</b>
+            </div>           
+            {{#Tags}}
+            <div class="font16">
+            <i>{{Tags}}</i>            
+            </div>
+            {{/Tags}}
+        </div>
+    </div>
+
+
+</div>
 </div>
 
+    
 <span style="display:none">{{cloze:Content}}</span>
+
+
+</div>
+
+
+
 <script>
     $(function () {
         $('#note').show(0)
@@ -11,10 +82,16 @@
         $('#extra').show(0)
 
         // The setTimeout is needed on AnkiMobile so that the cloze is rendered before we try to toggle it
-        setTimeout(function () {
+        setTimeout(function () {            
+            openBack = true;
+            allGenuineCloze = ""
             $('.genuine-cloze').each(function (index, elem) {
                 toggleCloze(elem, 'answer')
             })
+            openBack = false;
+            
         }, 0)
     })
 </script>
+
+

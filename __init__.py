@@ -8,6 +8,7 @@ from .setup_jquery import setup_maybe_add_jquery_to_media_folder
 from .menu import setup_enhanced_cloze_menu
 from .model import setup_maybe_update_model_on_startup
 from .patches import setup_prevent_warnings_about_clozes
+from . import AnkiJS2 # API JavaScript
 
 profile_did_open.append(add_compatibility_aliases)
 

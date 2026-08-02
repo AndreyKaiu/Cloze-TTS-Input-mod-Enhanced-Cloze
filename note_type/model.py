@@ -7,6 +7,7 @@ enhancedModel = {
     "flds": [
         {
             "name": "Content",
+            "description": "Enter the text itself in which the 'close' type of hiding will be",
             "media": [],
             "sticky": False,
             "rtl": False,
@@ -15,11 +16,12 @@ enhancedModel = {
             "size": 20,
         },
         {
-            "name": "Note",
+            "name": "Front Extra",
+            "description": "After the text there may be an explanation (text, photo, audio)",
             "media": [],
             "sticky": False,
             "rtl": False,
-            "ord": 1,
+            "ord": 0,
             "font": "Arial",
             "size": 20,
         },
@@ -44,7 +46,18 @@ enhancedModel = {
             "size": 20,
         },
         {
+            "name": "Note",
+            "description": "Important note about this text",
+            "media": [],
+            "sticky": False,
+            "rtl": False,
+            "ord": 1,
+            "font": "Arial",
+            "size": 20,
+        },
+        {
             "name": "Mnemonics",
+            "description": "A way to remember better",
             "media": [],
             "sticky": False,
             "rtl": False,
@@ -54,6 +67,7 @@ enhancedModel = {
         },
         {
             "name": "Extra",
+            "description": "Here you can insert your voice-over or something else",
             "media": [],
             "sticky": False,
             "rtl": False,
@@ -63,6 +77,7 @@ enhancedModel = {
         },
         {
             "name": "Cloze99",
+            "description": "Leave this field blank. This field is for compatibility purposes",
             "media": [],
             "sticky": True,
             "rtl": False,

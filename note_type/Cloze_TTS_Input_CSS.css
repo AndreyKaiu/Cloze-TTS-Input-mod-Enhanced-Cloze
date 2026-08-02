@@ -1,47 +1,167 @@
-.card {
-    font-family: arial;
-    font-size: 20px;
-    line-height: 1.5;
-    text-align: justify;
-    color: black;
-    background-color: white;
-}
-.nightMode.card {
-    color: white;
-    background-color: black;    
+html {
+    scrollbar-width: thin;
+    scrollbar-gutter: stable; /* We reserve space for the scroll */        
 }
 
-#card-body {
-    /* font: 17px/1.65em 'Avenir Next'; */    
+.card {
+    --bg-card: #bfbfbf; 
+    --bg-card-box: #effff9; /* #f5f5f5; */
+    --bg-card-content: white;
+    --bg-controls: #9d9d9d; 
+    --color-font: black;
+    --card-box-max-width: 640px; /* maximum card width */
+    font-family: arial;
+    font-size: 20px;
+    letter-spacing: 0.5px;
     line-height: 1.5;
-    text-align: justify;
-    margin-top: 30px;
-    margin-bottom: 60px;
+    text-align: center;
+    color: var(--color-font) !important;
+    background-color: var(--bg-card) !important;    
+    padding: 5px 5px !important;
+    margin: 0px !important;
+    margin-top: 10px !important;
+}
+.nightMode.card {  /* colors for dark theme */   
+    --bg-card: #161616; 
+    --bg-card-box: #0f0f0f;
+    --bg-card-content: black;
+    --bg-controls: #0f0f0f;
+    --color-font: white;       
+}
+
+.card-box:not(.card-box .card-box) {
+    position: relative;
+    border-top: 0px;
+    border-bottom: 0px;
+    border-radius: 10px;
+    box-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.5), 0px 3px 6px 4px rgba(0, 0, 0, 0.25);
+    padding: 5px 0px 5px 0px;
+    background: var(--bg-card-box);    
+    background-size: 150%;        
+    max-width: var(--card-box-max-width);
+    margin-top: 0px;
+    margin-bottom: 100px;
+    margin-left: auto;
+    margin-right: auto;
+    /* border-width: 1.5px;
+    border-style: solid;
+    border-radius: 7px; */
+    outline-color: var(--bg-card-box);
+    outline-style: none;
+    outline-width: 2px; 
+    z-index: 1;   
+}
+
+@media (max-width: 720px) {
+    #_mark {
+        z-index: 2 !important;
+        top: -7px !important; 
+        transform: scale(0.7) !important;
+        opacity: 1;    
+    }
+    #_flag {
+        z-index: 2 !important;
+        top: -7px !important;
+        transform: scale(0.7) !important;
+        opacity: 1;    
+    }    
+}
+
+
+
+.back .card-box:not(.card-box .card-box) {
+    outline-color: darkred;
+    outline-style: solid;   
+}
+
+.card-box:not(.card-box .card-box)::before {
+    content: "FRONT";
+    position: absolute;
+    text-align: left;
+    top: 2px;    
+    left: 10px;
+    font-size: 8px;
+    color: #aaaaaabb;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.back .card-box:not(.card-box .card-box)::before {
+    content: "BACK";
+    position: absolute;
+    top: 2px;
+    right: 10px;
+    text-align: right;
+    font-size: 8px;
+    color: #aaaaaabb;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+
+
+
+
+.card-content { 
+    line-height: 1.5;
+    text-align: justify;    
+    margin: 10px 7px;    
+    padding: 3px;
+    border-width: 1.5px;
+    border-style: solid;
+    border-radius: 7px;
+    border-color: var(--color-font);
+    /* background-color: var(--bg-card-box); */
+    background-color: var(--bg-card-content);
+}
+
+.back .card-content {
+    border-width: 1.5px;
+    border-style: solid;
+    border-radius: 7px;
+    border-color: var(--color-font);
+    background-color: var(--bg-card-content);
+}
+
+
+.back .content-body {
+    margin-bottom: 10px;    
+}
+
+.back #all-section {
+    margin-top: 20px;
+    margin-bottom: 20px;    
+}
+
+.divcenter {
+    text-align: center;
+    width: 100%;
 }
 
    
 .content {
-    /* padding-left: 0.5em; */
-    padding-left: 10px;
-    padding-right: 10px;
-    border-left: 4px solid transparent;
+    /* padding-left: 5px; */
+    /* padding-right: 5px; */
+    /* border-left: 4px solid transparent; */
+    display: inline-block;
+    text-align: justify;
+    max-width: 98%;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+#main-section.content {
+    margin-left: 0px;
+    margin-right: 0px;
 }
 
 #all-section {
     padding-left: 10px;
     padding-right: 10px;    
-}
-
-#hrline {
-    border-top: 0px;
-    border-right: 0px;
-    border-left: 0px;
-    border-bottom: 2px;
-    border-style:solid;
-    line-height: 1;
-    border-color: gray;
-    margin: 4px 6px 24px 10px;
-    min-height: 16px;
 }
 
 .header {
@@ -50,23 +170,23 @@
     padding-left: 0.5em;
 }
 
-.header-red {
-    border-left: 4px solid #db4437;
+.header-red { 
+    /* border-left: 4px solid #db4437; */
     color: #db4437;
 }
 
 .header-green {
-    border-left: 4px solid #0f9d58;
+    /* border-left: 4px solid #0f9d58; */
     color: #0f9d58;
 }
 
 .header-blue {
-    border-left: 4px solid #4285f4;
+    /* border-left: 4px solid #4285f4; */
     color: #4285f4;
 }
 
 .header-yellow {
-    border-left: 4px solid #f4b400;
+    /* border-left: 4px solid #f4b400; */
     color: #f4b400;
 }
 
@@ -106,7 +226,7 @@
     color: #ffff7f;
     background-color: #1e1e0f;
     font-weight: normal;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
     border-color: gray;
 }
 
@@ -114,7 +234,7 @@
     color: #abe4ff;
     background-color: #1e1e0f;
     font-weight: normal;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
     border-color: gray;
 }
 
@@ -122,7 +242,7 @@
 .genuine-cloze {
     /* color: red; */
     font-weight: bold;
-    letter-spacing: 0.6px; 
+    letter-spacing: 0.7px;
     background-color: #ffff7f;  
     /* border-bottom: 2px solid #ff5c82; */
 }
@@ -138,7 +258,7 @@
 .pseudo-cloze {
     /* color: blue; */
     /* font-weight: 600; */
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
     font-weight: bold;
     background-color: #8adcff;   
     /* border-bottom: 2px solid #4285f4; */ 
@@ -147,24 +267,24 @@
     color: #56a3ff; /* #abe4ff; */
     background-color: #19190c;   
     font-weight: normal;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
 }
 
 .genuine-cloze[show-state="hint"] {
     /* border-bottom: 0px solid #ff5c82;     */
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
 }
 .pseudo-cloze[show-state="hint"] {
     /* border-bottom: 0px solid #4285f4; */   
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
 }
 .genuine-cloze[show-state="answer"] {
     /* border-bottom: 1.5px solid #ff5c82; */    
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
 }
 .pseudo-cloze[show-state="answer"] {
     /* border-bottom: 1.5px solid #4285f4;  */  
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
 }
 
 
@@ -172,13 +292,13 @@
     background-color: #19190c;
     border-bottom: 0px;
     font-weight: normal;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
 }
 .nightMode .pseudo-cloze[show-state="hint"] {    
     background-color: #19190c;
     border-bottom: 0px;
     font-weight: normal;
-    letter-spacing: 0.px;
+    letter-spacing: 0.7px;
 }
 
 /* We will show the highlighted areas separately in color */
@@ -208,6 +328,14 @@
     z-index: 9;
     top: 0;
     background-color: transparent;
+}
+
+@media (max-width: 720px) {
+    #show-one-cloze-left,
+    #show-one-cloze-right,
+    #no-more-cloze {
+        width: 10px;        
+    }    
 }
 
 #show-one-cloze-left {
@@ -288,32 +416,34 @@ tt {
 }
 
 
-.tts-controls {
+.controls {
     display: flex;
     position: fixed;
-    bottom: -3px;
-    left: 0px;
-    right: 0px;        
-    /* justify-content: flex-end; */
+    bottom: -3px;       
     justify-content: center;
     align-items: center;
     gap: 8px;
-    margin: 0px;
+    margin: 0px; 
+    margin-right: 15px;   
     padding: 8px;    
-    background: #f5f5f5;
+    padding-right: 15px;
+    background: var(--bg-controls);
     border-radius: 8px;  
     outline-color: black;
     border-color: black;
     flex-wrap: wrap;
     user-select: none !important;
-    width: 100%;
+    width: 95%;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 100%;
+    box-sizing: border-box;
+    opacity: 1.0;
     z-index: 1000;
 }
-.nightMode .tts-controls {
-    background: #151515;
-}
 
-#qa_box .tts-controls { /* for https://ankiuser.net */
+
+#qa_box .controls { /* for https://ankiuser.net */
     /* bottom: 80px;  */   
     bottom: 15%;
 }
@@ -326,15 +456,11 @@ tt {
     gap: 8px;
     text-align: center;
     /* background-color: rgba(255, 255, 255, 1); */
-    background: #f5f5f5;
+    background: var(--bg-controls);
     align-content: center;
     flex-wrap: wrap;
     flex-direction: row;
     justify-content: center;
-}
-.nightMode .controls-row {
-    /* background-color: rgba(0, 0, 0, 1); */   
-    background: #151515; 
 }
 
 
@@ -541,13 +667,6 @@ tt {
 
 
 @media (max-width: 600px) {
-    .tts-controls {
-        justify-content: center;
-        padding: 8px 10px;
-        left: 0px;
-        right: 0px;
-    }
-    
     .controls-row {
         gap: 6px;
     }
@@ -642,6 +761,10 @@ tt {
     opacity: 1;    
 }
 
+#all-section .content, .font16 {
+    font-size: 16px;    
+}
+
 
 span .suggested {
     letter-spacing: 0.6px;    
@@ -677,11 +800,15 @@ span .suggested {
     border: 1px solid #ccc;
     border-radius: 6px;
     cursor: pointer;
-    /* background: black; */
+    background: white;
     position: relative;    
     /* min-height: 28px;
     line-height: 28px; */
-    font-size: 15px;     
+    font-size: 15px;   
+    width: 50px;  
+}
+.nightMode .custom-select-display {
+    background: black;
 }
 
 .custom-select-display::after {
@@ -707,7 +834,7 @@ span .suggested {
     overflow-y: auto;
     z-index: 9999999;
     display: none;
-    margin-bottom: -2px;        
+    margin-bottom: -2px;          
 }
 
 .custom-select-options.open {
@@ -738,4 +865,31 @@ span .suggested {
 .nightMode .custom-option[data-selected="true"] {
     background: #333333; 
     font-weight: bold;
+}
+
+
+#cardInfo {
+    position: absolute;
+    text-align: center;
+    top: 2px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    font-size: 8px;
+    color: #aaaaaabb;
+    font-weight: 300;
+    letter-spacing: 0.3px;    
+    pointer-events: none;    
+}
+
+#CardTime1, #CardTime3 {
+    display: none;
+}
+.back #CardTime1, .back #CardTime3 {
+    display: inline-block;
+}
+
+
+.pseudo-cloze img, .genuine-cloze img {
+    max-width: 100% !important;
 }

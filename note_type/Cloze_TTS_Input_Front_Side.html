@@ -1,4 +1,4 @@
-<!-- VERSION 1.14 mod kaiu -->
+<!-- VERSION 1.15 mod kaiu -->
 <script>
 var scrollToClozeOnToggle=true
 var animateScroll=true
@@ -21,6 +21,7 @@ var floatingPanelEnable=true
 <!-- ADDITIONAL CONFIG -->
 <script> 
 // Below, specify different names if you have many types of notes.
+var ttsSoundBefore=false;
 var STORAGE_KEY = 'anki_Cloze_TTS_Input';
 var aiUserLanguage="My native language (country or language code): %PARLNG%"
 var aiUserLearningLanguage="I'm learning a foreign language (country or language code): %PARLNG%"
@@ -29,9 +30,49 @@ var aiTranslated = "Text to be translated: %PARTXT%"
 var aiTask2="\nRepeat this text in your answer on a separate line.\nGive the translation of this text on a separate line below.\nIf the text is short, no more than 3 words, then give an example of usage on another separate line (preferably a simple, non-complex sentence).\nOn the line below, give a translation of the example indicated on the line above.\nOn another line below, describe what rules are in this text; perhaps you can tell us some specific features about this text so that it would be useful for those who are just beginning to learn this foreign language.\nWhen you give an answer, you don't need any additional words, like this is a translation, and this is an example, except for the last line where you describe the rules, where you can use different words for clarification."
 </script>
 
+<p style="display: none;" class="sound05">[sound:_05s.mp3]</p>
+
+<div class="card-box">
+<!-- <div style="display: relative; left: 0px;">FRONT</div> -->
+<div id="cardInfo">
+<span id="CardLapses"></span>&nbsp;&nbsp;<span id="CardReps"></span>&nbsp;&nbsp;<span id="CardMod"></span>&nbsp;&nbsp;<span id="CardInterval"></span>&nbsp;&nbsp;<span id="CardTime1"></span>&nbsp;&nbsp;<span id="CardTime3"></span>
+</div>
+
 {{#Header}}<div id="f_header">{{#HeaderURL_filepdf#page=}}<a href="{{text:HeaderURL_filepdf#page=}}" target="_blank">{{/HeaderURL_filepdf#page=}}{{Header}}{{#HeaderURL_filepdf#page=}}<span id="pagePdf"></span></a>{{/HeaderURL_filepdf#page=}}</div>{{/Header}}
-<div class="tts-controls" onclick="event.stopPropagation();">
+
+<div class="card-content">
+
+
+
+    <div class="divcenter">   
+        <div id="main-section" class="content">
+            <!-- this element will contain the actual content - the enhanced clozes -->
+            <span id="enhanced-clozes"></span>    
+        </div>
+    </div>
+        
+    <!-- Button block (initially hidden) -->
+    <div id="floating-toolbar" class="floating-toolbar">
+        <button class="toolbar-btn tts-sound-float" onclick="ttssoundall(); hideToolbar();" title="TTS text-to-speech">🔊</button>
+        <button class="toolbar-btn copy-float" onclick="copySelected(); hideToolbar();" title="Copy">📋</button>
+        <button class="toolbar-btn translate-float" onclick="translateSelected(); hideToolbar();" title="Translate">🌐</button>
+        <button class="toolbar-btn findgoogle-float" onclick="findGoogleSelected(); hideToolbar();" title="Google">🔍</button>
+        <button class="toolbar-btn aigoogle-float" onclick="askAIGoogleSelected(); hideToolbar();" title="AI Google">🤖</button>
+        <button class="toolbar-btn close-float" onclick="hideToolbar();" title="Close">✕</button>
+    </div>
+    
+       
+    
+    <div id="functional-elements">
+        <div id="show-one-cloze-left"></div>
+        <div id="show-one-cloze-right"></div>
+        <div id="no-more-cloze"></div>
+    </div>    
+    
+   <div class="controls" onclick="event.stopPropagation();">
     <div class="controls-row">
+        
+        
         
         
         <div class="custom-select" id="langSelectCustom">
@@ -81,128 +122,216 @@ var aiTask2="\nRepeat this text in your answer on a separate line.\nGive the tra
         </div>
         
         <button class="tts-sound-all" onclick="ttssoundall();">🔊</button>
-        <button class="tts-sound-all" onclick="stopSpeak();">⏹</button>
+        <button id="tts2" class="tts-sound-all" onclick="tts2soundall();">tts↤</button>
+        <button class="tts-sound-all always-visible" onclick="stopSpeak();">⏹</button>
         
         
-        <!-- Button Sound -->        
-        <button id="soundBtn" class="control-btn">TTS Sound</button>
+        <button id="soundBefore" class="control-btn tts-sound-all">[🔇]</button>
+        <button id="soundBtn" class="control-btn">TTS</button>
        
-        <button onclick="ClearHTMLAllClass('clozeinput')" class="control-btn btnClearAll" title="Clear all input fields" style="border-radius: 7px;">CLR ALL</button>
+        <button onclick="ClearHTMLAllClass('clozeinput')" class="control-btn btnClearAll" title="Clear all input fields" style="border-radius: 7px;">CLR*</button>
 
         <!-- Button Input (Mode Switching) -->
-        <button id="inputBtn" class="control-btn">⌨️ Input</button>
+        <button id="inputBtn" class="control-btn">Input</button>
         
-        <button id="hideAllBtn" class="control-btn">Hide all</button>        
+        <button id="hideAllBtn" class="control-btn">Hide*</button>        
         
     </div>
+</div> 
+ 
+</div> 
+
+{{#Front Extra}}<div class="divcenter"><div class="content">{{Front Extra}}</div></div>{{/Front Extra}}   
+
 </div>
 
-<div id="card-body">
-    
 
-    
-    <div id="main-section" class="content">
-        <!-- this element will contain the actual content - the enhanced clozes -->
-        <!-- <button class="tts-sound-all" onclick="ttssoundall();">🔊</button> -->
-        <span id="enhanced-clozes"></span>
-    
-    <!-- Button block (initially hidden) -->
-    <div id="floating-toolbar" class="floating-toolbar">
-        <button class="toolbar-btn tts-sound-float" onclick="ttssoundall();" title="TTS text-to-speech">🔊</button>
-        <button class="toolbar-btn copy-float" onclick="copySelected();" title="Copy">📋</button>
-        <button class="toolbar-btn translate-float" onclick="translateSelected();" title="Translate">🌐</button>
-        <button class="toolbar-btn findgoogle-float" onclick="findGoogleSelected();" title="Google">🔍</button>
-        <button class="toolbar-btn aigoogle-float" onclick="askAIGoogleSelected();" title="AI Google">🤖</button>
-        <button class="toolbar-btn close-float" onclick="hideToolbar();" title="Close">✕</button>
-    </div>
-    
-    </div>
-        
-    <p id="hrline"></p>    
-    <p class="" style="margin: 5.5px;"></p>
-    <div id="all-section">
-        {{#Note}}
-        <div id="note-section">
-            <div id="note-header" class="header header-red" onclick="showNextElement(this)">
-                Note
-            </div>
-            <div id="note" class="content" style="display:none">
-                {{edit:Note}}
-            </div>
-        </div>
-        <br>
-        <p class="" style="margin: 5.5px;"></p>
-        {{/Note}}
-
-        {{#Mnemonics}}
-        <div id="mnemonics-section">
-            <div id="mnemonics-header" class="header header-green" onclick="showNextElement(this)">
-                Mnemonics
-            </div>
-            <div id="mnemonics" class="content" style="display:none">
-                {{edit:Mnemonics}}
-            </div>
-        </div>
-        <br>
-        <p class="" style="margin: 5.5px;"></p>
-        {{/Mnemonics}}
-
-
-        {{#Extra}}
-        <div id="extra-section">
-            <div id="extra-header" class="header header-yellow" onclick="showNextElement(this)">
-                Extra
-            </div>
-            <div id="extra" class="content" style="display:none">
-                {{edit:Extra}}
-            </div>
-        </div>
-        <br>
-        <p class="" style="margin: 5.5px;"></p>
-        {{/Extra}}
-
-
-        <div id="info-section">
-            <div id="info-header" class="header header-blue" onclick="showNextElement(this)">
-                Information
-            </div>
-
-            <div id="info" class="content" style="display:none">
-                <div>
-                    <b style="font-size: 0.9rem;">Deck</b>: <i>{{Deck}}</i>
-                </div>
-               
-                {{#Tags}}
-                <div id="tags">
-                    <b style="font-size: 0.9rem;">Tags</b>: <i>{{Tags}}</i>
-                </div>
-                {{/Tags}}
-            </div>
-        </div>
-        <br>
-
-        <div id="functional-elements">
-            <div id="show-one-cloze-left"></div>
-            <div id="show-one-cloze-right"></div>
-            <div id="no-more-cloze"></div>
-        </div>
-    </div>
-</div>
 
 <!-- ENHANCED_CLOZE -->
 <span id="enhanced-cloze-content" style="display:none">{{Content}}</span>
 <span style="display:none;" id="edit-clozes">{{edit:cloze:Content}}</span>
-
 <!-- prevent Anki from complaining about clozes not being used as clozes -->
 <span style="display:none">{{cloze:Content}}</span>
-
 <!-- fix no-cloze-basic-mode cards on AnkiDroid, without this AnkiDroid says that clozes are missing -->
-<span style="display:none">{{cloze:Cloze99}}</span>
+<span style="display:none">{{cloze:Cloze99}}</span> 
+
+
+<script>
+function formatDate(timestamp) {
+    if (!timestamp) return '';
+    var dateM = new Date(timestamp * 1000); 
+    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return days[dateM.getDay()] + " " + String(dateM.getDate()).padStart(2, '0')
+        + " " + months[dateM.getMonth()] + " " + dateM.getFullYear();
+}
+
+function formatInterval(value) {
+    // Positive value - days
+    if (value === 0) return "";
+    if (value > 0) return String(value) + "d";    
+}
+
+/* ---------- AnkiDroid ---------- */
+if (typeof AnkiDroidJS !== 'undefined') {
+    var jsApiContract = { "version": "0.0.3", "developer": "infinyte01@mail.com" };
+    var api = new AnkiDroidJS(jsApiContract);
+        
+        async function updateStatsAnkiDroid() {
+        try {
+            const elCardLapses = document.getElementById("CardLapses");
+            const elCardReps = document.getElementById("CardReps");
+            const elCardMod = document.getElementById("CardMod");
+            const elCardInterval = document.getElementById("CardInterval");
+            const elCardTime1 = document.getElementById("CardTime1");
+            const elCardTime3 = document.getElementById("CardTime3");
+    
+            // Retrieving data sequentially by extracting .value
+            const idResult = await api.ankiGetCardId().catch(() => null);
+            if (!idResult || idResult.value == null) {
+                console.warn('Card ID not available');
+                return;
+            }
+            const id = idResult.value;
+            const typeResult = await api.ankiGetCardType().catch(() => ({ value: 0 }));
+            const type = typeResult.value;
+            const lapsesResult = await api.ankiGetCardLapses().catch(() => ({ value: 0 }));
+            const lapses = lapsesResult.value;
+            const repsResult = await api.ankiGetCardReps().catch(() => ({ value: 0 }));
+            const reps = repsResult.value;
+            const modResult = await api.ankiGetCardMod().catch(() => ({ value: 0 }));
+            const mod = modResult.value;
+            const intervalResult = await api.ankiGetCardInterval().catch(() => ({ value: 0 }));
+            const interval = intervalResult.value;
+            const time1Result = await api.ankiGetNextTime1().catch(() => ({ value: "" }));
+            const time1 = time1Result.value;
+            const time3Result = await api.ankiGetNextTime3().catch(() => ({ value: "" }));
+            const time3 = time3Result.value;
+    
+            // Now we check and update the elements
+            if (type === 0) {
+                // New card
+                if (elCardInterval) elCardInterval.textContent = "NEW";
+                if (elCardLapses) elCardLapses.textContent = "";
+                if (elCardReps) elCardReps.textContent = "";
+                if (elCardMod) elCardMod.textContent = "";
+                if (elCardTime1) {
+                    elCardTime1.textContent = time1 ? `[✖]=${time1}` : "";
+                }
+                if (elCardTime3) {
+                    elCardTime3.textContent = time3 ? `[✔]=${time3}` : "";
+                }
+            } else {
+                // Learn or repeat
+                if (elCardLapses) {
+                    elCardLapses.textContent = lapses > 0 ? `L:${lapses}` : "";
+                }
+                if (elCardReps) elCardReps.textContent = `R:${reps}`;
+                if (elCardMod) elCardMod.textContent = `(${formatDate(mod)})`;
+                if (elCardInterval) {
+                    if (type === 2 && interval > 0) {
+                        elCardInterval.textContent = `I:${formatInterval(interval)}`;
+                    } else {
+                        elCardInterval.textContent = "";
+                    }
+                }
+                if (elCardTime1) {
+                    elCardTime1.textContent = time1 ? `[✖]=${time1}` : "";
+                }
+                if (elCardTime3) {
+                    elCardTime3.textContent = time3 ? `[✔]=${time3}` : "";
+                }
+            }
+        } catch(e) {
+            console.warn('AnkiDroid stats error:', e);
+        }
+    }
+    updateStatsAnkiDroid();
+}
+/* ---------- Desk ---------- */
+else if (typeof pycmd !== "undefined") {
+    function ankiRequest(cmd) {
+        return new Promise((resolve) => {
+            pycmd(cmd, resolve);
+        });
+    }
+    
+    async function updateStatsDesktop() {
+        try {
+            const elCardLapses = document.getElementById("CardLapses");
+            const elCardReps = document.getElementById("CardReps");
+            const elCardMod = document.getElementById("CardMod");
+            const elCardInterval = document.getElementById("CardInterval");
+            const elCardTime1 = document.getElementById("CardTime1");
+            const elCardTime3 = document.getElementById("CardTime3");
+
+            const [id, type, lapses, reps, mod, interval, time1, time3] = await Promise.all([
+                ankiRequest("AnkiJS2.ankiGetCardId()").catch(() => 0),
+                ankiRequest("AnkiJS2.ankiGetCardType()").catch(() => 0),
+                ankiRequest("AnkiJS2.ankiGetCardLapses()").catch(() => 0),
+                ankiRequest("AnkiJS2.ankiGetCardReps()").catch(() => 0),
+                ankiRequest("AnkiJS2.ankiGetCardMod()").catch(() => 0),
+                ankiRequest("AnkiJS2.ankiGetCardInterval()").catch(() => 0),
+                ankiRequest("AnkiJS2.ankiGetNextTime1()").catch(() => 0),
+                ankiRequest("AnkiJS2.ankiGetNextTime3()").catch(() => 0)                
+            ]);
+            
+            if( !(id == null) ) {
+                if(type == 0) {
+                    elCardInterval.textContent = "NEW";
+                    elCardLapses.textContent = "";
+                    elCardReps.textContent = "";
+                    elCardMod.textContent = "";
+                    if (elCardTime1) {
+                        if(String(time1) != "") {
+                            elCardTime1.textContent = "[✖]=" + String(time1);
+                        }
+                        else elCardTime1.textContent = "";
+                    } 
+                    if (elCardTime3) {
+                        if(String(time3) != "") {
+                            elCardTime3.textContent = "[✔]=" + String(time3);
+                        }
+                        else elCardTime3.textContent = "";
+                    }
+                }
+                else {
+                    if (elCardLapses) {
+                        if(lapses > 0) elCardLapses.textContent = "L:" + String(lapses);
+                        else elCardLapses.textContent = "" ;
+                    } 
+                    if (elCardReps) elCardReps.textContent = "R:" + String(reps);
+                    if (elCardMod) elCardMod.textContent = "("+formatDate(mod)+")";
+                    if (elCardInterval) {
+                        if(type == 2 && interval > 0) elCardInterval.textContent = "I:" + formatInterval(interval);
+                        else elCardInterval.textContent = "";
+                    }
+                    if (elCardTime1) {
+                        if(String(time1) != "") {
+                            elCardTime1.textContent = "[✖]=" + String(time1);
+                        }
+                        else elCardTime1.textContent = "";
+                    } 
+                    if (elCardTime3) {
+                        if(String(time3) != "") {
+                            elCardTime3.textContent = "[✔]=" + String(time3);
+                        }
+                        else elCardTime3.textContent = "";
+                    }                    
+                }   
+            }        
+    
+        } catch(e) {
+            console.warn('Desktop stats error:', e);
+        }
+    }
+    updateStatsDesktop();
+}
+</script>
 
 
 <script> 
 // This is for an ankydroid, since it loses select 
-
 (function() {
     const speedDisplay = document.getElementById('speedDisplay');
     const speedOptions = document.getElementById('speedOptions');
@@ -362,16 +491,15 @@ headerURLSetPage();
 // ========================================
 
 (function() {
-    // Key for LocalStorage
-    //const STORAGE_KEY = 'anki_Enhanced_Cloze_TTS';
-
     const DEFAULT_SETTINGS = {        
         inputMode: inputEnable,
+        soundBefore: ttsSoundBefore,
         soundEnabled: ttsSoundEnable,
         speed: '1.0',
         language: 'en-US'        
     };
 
+    const soundBefore = document.getElementById('soundBefore');
     const soundBtn = document.getElementById('soundBtn');
     const inputBtn = document.getElementById('inputBtn');    
     const speedSelectCustom = document.getElementById('speedSelectCustom');
@@ -425,33 +553,41 @@ headerURLSetPage();
         // Button Input
         if (settings.inputMode) {
             inputBtn.classList.add('active');
-            inputBtn.textContent = '⌨️ Input ON';
+            inputBtn.textContent = 'Input';
             if(elClAll) {
                 elClAll.style.display = "";    
             }
         } else {
             inputBtn.classList.remove('active');
-            inputBtn.textContent = '⌨️ Input OFF';
+            inputBtn.textContent = 'Input OFF';
             if(elClAll) {
                 elClAll.style.display = "none";    
             }
         }
         
-        // Button Sound
+        // Button Sound        
+        if (settings.soundBefore) {
+            soundBefore.classList.add('active');
+            soundBefore.textContent = '[🔉]';
+        } else {
+            soundBefore.classList.remove('active');
+            soundBefore.textContent = '[🔇]'
+        }
+        
         if (settings.soundEnabled) {
             soundBtn.classList.add('active');
-            soundBtn.textContent = 'TTS Sound';
+            soundBtn.textContent = 'TTS';
             if(langSelectCustom) langSelectCustom.style.display = "";
             if(speedSelectCustom) speedSelectCustom.style.display = "";
         } else {
             soundBtn.classList.remove('active');
-            soundBtn.textContent = '🔇 TTS Sound';
+            soundBtn.textContent = '🔇 TTS';
             if(langSelectCustom) langSelectCustom.style.display = "none";
             if(speedSelectCustom) speedSelectCustom.style.display = "none";  
         }
               
         
-        let elsTTS = document.querySelectorAll('.tts-sound-all');        
+        let elsTTS = document.querySelectorAll('.tts-sound-all:not(.always-visible)');        
         elsTTS.forEach(el => {
             if(settings.soundEnabled){
                 el.style.display = "";                                
@@ -475,6 +611,7 @@ headerURLSetPage();
     window.getSettingsFromUI = function() {
         return {
             inputMode: inputBtn.classList.contains('active'),
+            soundBefore: soundBefore.classList.contains('active'),
             soundEnabled: soundBtn.classList.contains('active'),            
             speed: speedDisplay.dataset.value,
             language: langDisplay.dataset.value
@@ -502,7 +639,7 @@ headerURLSetPage();
             if(elClAll) {
                 elClAll.style.display = "";    
             }
-            //console.log('⌨️ Input mode ON');
+            
         } else {            
             document.querySelectorAll('.visibleIMP').forEach(el => {
                 el.classList.remove('visibleIMP');
@@ -511,13 +648,20 @@ headerURLSetPage();
             if(elClAll) {
                 elClAll.style.display = "none";    
             }
-            //console.log('⌨️ Input mode OFF');
+            
         }        
        
     });
     
     
     // for Sound
+    soundBefore.addEventListener('click', function() {
+        const settings = window.getSettingsFromUI();                
+        settings.soundBefore = !settings.soundBefore;
+        applySettings(settings);
+        saveSettings(settings);
+    });
+    
     soundBtn.addEventListener('click', function() {
         const settings = window.getSettingsFromUI();        
         if(settings.soundEnabled) {
@@ -530,7 +674,7 @@ headerURLSetPage();
         let langSelectCustom = document.getElementById('langSelectCustom');
         let speedSelectCustom = document.getElementById('speedSelectCustom');   
     
-        let elsTTS = document.querySelectorAll('.tts-sound-all, .tts-sound-float, #langSelectCustom, #speedSelectCustom');        
+        let elsTTS = document.querySelectorAll('.tts-sound-all:not(.always-visible), .tts-sound-float, #langSelectCustom, #speedSelectCustom');        
         elsTTS.forEach(el => {
             if(settings.soundEnabled){
                 el.style.display = "";                                
@@ -598,18 +742,20 @@ headerURLSetPage();
 
 
 <script>
+window.pause200 = false; // Cancellation time: Hide when clicking outside the toolbar
 
 // ============================================================
 //  CONTROLLING A FLOATING BLOCK WITH BUTTONS
 // ============================================================
 
 (function() {
-    const toolbar = document.getElementById('floating-toolbar');
+    var toolbar = document.getElementById('floating-toolbar');
     if (!toolbar || !floatingPanelEnable) return;
     
     
-    let hideTimeout = null;
-    let isToolbarVisible = false;
+    window.hideTimeout = null;
+    var isToolbarVisible = false;
+    
     
     // ---------- 1. Showing the toolbar when selected ----------
     document.addEventListener('selectionchange', function(event) {
@@ -622,6 +768,11 @@ headerURLSetPage();
             // Get the selection position
             const range = selection.getRangeAt(0);
             const rect = range.getBoundingClientRect();
+            
+            window.pause200 = true;
+            setTimeout(function(){
+                window.pause200 = false;                
+            }, 200);
             
             // ============================================================
             // DETERMINING WHERE TO SHOW THE PANEL: TOP OR BOTTOM
@@ -682,12 +833,12 @@ headerURLSetPage();
             isToolbarVisible = true;
             
             // Cancel the previous timer
-            if (hideTimeout) {
-                clearTimeout(hideTimeout);
+            if (window.hideTimeout) {
+                clearTimeout(window.hideTimeout);
             }
             
             // Hide after 3 seconds
-            hideTimeout = setTimeout(function() {
+            window.hideTimeout = setTimeout(function() {
                 hideToolbar();
             }, 3000);
         } else {
@@ -697,9 +848,9 @@ headerURLSetPage();
     
     // ---------- 2. Hide the toolbar ----------
     window.hideToolbar = function() {
-        if (hideTimeout) {
-            clearTimeout(hideTimeout);
-            hideTimeout = null;
+        if (window.hideTimeout) {
+            clearTimeout(window.hideTimeout);
+            window.hideTimeout = null;
         }
         toolbar.classList.remove('show');
         toolbar.style.display = 'none';
@@ -708,30 +859,30 @@ headerURLSetPage();
     
     // ---------- 3. Clicking any button cancels hiding ----------
     toolbar.addEventListener('click', function(event) {
-        if (!toolbar || !floatingPanelEnable) return;
+        //if (!toolbar || !floatingPanelEnable) return;
         if (event.target.closest('.toolbar-btn')) {
-            if (hideTimeout) {
-                clearTimeout(hideTimeout);
-                hideTimeout = null;
+            if (window.hideTimeout) {
+                clearTimeout(window.hideTimeout);
+                window.hideTimeout = null;
             }
         }
     });
     
     // ---------- 4. Unhide if the cursor was over the panel ----------
     toolbar.addEventListener('mouseenter', function() {  
-        if (!toolbar || !floatingPanelEnable) return;     
-        if (hideTimeout) {
-            clearTimeout(hideTimeout);
-            hideTimeout = null;
+        //if (!toolbar || !floatingPanelEnable) return;     
+        if (window.hideTimeout) {
+            clearTimeout(window.hideTimeout);
+            window.hideTimeout = null;
         }
     });
     
     // ---------- 5. Hide when clicking outside the toolbar ----------
     document.addEventListener('mousedown', function(event) {
-        if (!toolbar || !floatingPanelEnable) return;
+        //if (!toolbar || !floatingPanelEnable) return;
         if (isToolbarVisible) {
             const target = event.target;
-            if (!toolbar.contains(target) && !target.closest('.toolbar-btn')) {
+            if (!window.pause200 && !toolbar.contains(target) && !target.closest('.toolbar-btn') ) {
                 setTimeout(() => {
                     if (!toolbar.contains(document.activeElement)) {
                         hideToolbar();
@@ -743,7 +894,7 @@ headerURLSetPage();
     
     // ---------- 6. Close with Escape ----------
     document.addEventListener('keydown', function(event) {
-        if (!toolbar || !floatingPanelEnable) return;
+       // if (!toolbar || !floatingPanelEnable) return;
         if (event.key === 'Escape' && isToolbarVisible) {
             hideToolbar();
         }
@@ -760,20 +911,33 @@ headerURLSetPage();
     
     
     /* ---- COPY ---- */
-    // Copy to clipboard for older browsers
     function fallbackCopyToClipboard(text) {
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.position = "fixed"; // To prevent page scrolling
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();    
-      try {
-        document.execCommand('copy');    
-      } catch (err) {
-        console.error('Clipboard write error: ', err);
-      }  
-      document.body.removeChild(textArea);
+        // Save the current selection
+        const sel = window.getSelection();
+        const ranges = [];
+        for (let i = 0; i < sel.rangeCount; i++) {
+            ranges.push(sel.getRangeAt(i));
+        }
+    
+        // Create a temporary field and copy the text
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed"; // so as not to scroll the page
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+            document.execCommand('copy');
+        } catch (err) {
+            console.error('Clipboard write error: ', err);
+        }
+        document.body.removeChild(textArea);
+    
+        // Restoring the selection
+        sel.removeAllRanges();
+        for (const range of ranges) {
+            sel.addRange(range);
+        }
     }
     
     // The main function of copying to the clipboard
@@ -860,12 +1024,12 @@ headerURLSetPage();
 </script>
 
 
-<script>
-
-
-</script>
 
 <script>
+    var loadingСomplete = false; 
+    var allGenuineCloze = "";  
+    var openBack = false;
+    var noSoundTTSInToggleCloze = false;
     var enhancedClozesData = {
         "clozeId": [],
         "answers": [],
@@ -873,6 +1037,7 @@ headerURLSetPage();
     }
 
     async function enhancedClozesMain() {
+        loadingСomplete = false;
 
         // Regex for clozes
         // the extra (?:) at the beginning is there so that Anki doesn't think this is a field
@@ -889,6 +1054,13 @@ headerURLSetPage();
         setupClozeEvents()
         setupEditFieldDuringReview()
         insertStyling()
+        
+        loadingСomplete = true;
+        
+        
+        
+        
+        
 
         function prepareEnhancedClozesData() {
             var content = document.getElementById("enhanced-cloze-content").innerHTML
@@ -1169,9 +1341,15 @@ headerURLSetPage();
             }
 
             var allRevealed = !$(`.${clozeType}-cloze[show-state="hint"`).length
-            $(`.${clozeType}-cloze`).each(function (index, elem) {
-                toggleCloze(elem, (allRevealed || hideAll) ? "hint" : "answer");
-            })
+            noSoundTTSInToggleCloze = true;
+            try{
+                $(`.${clozeType}-cloze`).each(function (index, elem) {
+                    toggleCloze(elem, (allRevealed || hideAll) ? "hint" : "answer");
+                })
+            }
+            catch (e) {
+            }                
+            noSoundTTSInToggleCloze = false;
         }
 
         function revealCloze(elem) {
@@ -1328,10 +1506,28 @@ headerURLSetPage();
             .replace(/&(ZeroWidthSpace|zwnj|zwj|feff|nbsp|amp|lt|gt|quot|apos);/g, '')     
     }
 
+    function stopAllAudio() {
+        document.querySelectorAll('audio').forEach(a => {
+            a.pause();
+            a.currentTime = 0;
+        });
+    }
     
     function stopSpeak() {
+        stopAllAudio();
+        if (typeof pycmd !== "undefined") {
+            pycmd('play:q:0');
+        }       
+        
         /* AnkiDroidJS API */
         if (typeof apiAnkiDroid !== 'undefined' && apiAnkiDroid !== null) {
+            
+            // stop AUDIO
+            const link = document.querySelector('.sound05 a[href^="playsound:"]');
+            if (link) {                
+                link.click();
+            }
+        
             try {               
                 apiAnkiDroid.ankiTtsStop();                                                
             } catch (e) {
@@ -1474,8 +1670,9 @@ headerURLSetPage();
         if(st.soundEnabled) {     
             let selection = window.getSelection();
             let selectedText = selection ? selection.toString().trim() : '';
-            if (selectedText.length > 0) {                
-                speakText(selectedText, st.language, "", st.speed, 1.0, 1.0);
+            if (selectedText.length > 0) {  
+                txt = cleanFullText(selectedText);              
+                speakText(txt, st.language, "", st.speed, 1.0, 1.0);
             }
             else {
                 let el = document.getElementById('content-without-close');
@@ -1486,6 +1683,106 @@ headerURLSetPage();
                     //console.log("ttssoundall");
                     //console.log("st.speed="+String(st.speed));
                     //console.log("st.language="+String(st.language));
+                    speakText(txt, st.language, "", st.speed, 1.0, 1.0);
+                } 
+            }                           
+        }        
+    }
+    
+    
+    
+    //----------------------------------------------------------
+    // TTS using a progressive algorithm
+    //----------------------------------------------------------
+    function ttsProgressiveText(text) {
+        text = cleanFullText(text);
+        const chunks = splitIntoChunks(text);        
+        const finalText = buildProgressiveText(chunks);
+        //console.log(finalText);
+        return finalText;
+    }
+
+
+    // Split text into blocks (from the end)
+    function splitIntoChunks(text) {
+        if (!text)
+            return [];
+            
+        const words = text.trim().split(/\s+/);
+        const chunks = [];
+
+        // Let's go from the end
+        for (let i = words.length - 1; i >= 0; i--) {
+            const word = words[i];
+            // We attach a short word to the previous block
+            if (word.length <= 3 && chunks.length > 0) {
+                chunks[chunks.length - 1] =
+                    word + " " + chunks[chunks.length - 1];
+            }
+            else {
+                chunks.push(word);
+            }
+        }
+
+        return mergeChunks(chunks);
+    }
+
+
+    // If there are more than 5 blocks, combine them
+    function mergeChunks(chunks) {
+        if (chunks.length <= 5)
+            return chunks;
+
+        const groupSize = Math.ceil(chunks.length / 5);
+        const result = [];
+        for (let i = 0; i < chunks.length; i += groupSize) {
+            const group = chunks
+                .slice(i, i + groupSize)
+                .reverse()      // <-- вот это обязательно
+                .join(" ");
+            result.push(group);
+        }
+
+        return result;
+    }
+
+
+    // Build summary text for TTS
+    function buildProgressiveText(chunks) {
+        const lines = [];
+        let phrase = "";
+        for (let i = 0; i < chunks.length; i++) {
+            if (phrase.length === 0)
+                phrase = chunks[i];
+            else
+                phrase = chunks[i] + " " + phrase;
+            lines.push(
+                phrase + "... " + phrase
+            );
+        }
+
+        return lines.join("\n");
+    }
+    
+
+    
+    function tts2soundall() {
+        var st = window.getSettingsFromUI();        
+        if(st.soundEnabled) {     
+            let selection = window.getSelection();
+            let selectedText = selection ? selection.toString().trim() : '';
+            if (selectedText.length > 0) {  
+                txt = cleanFullText(selectedText);    
+                txt = ttsProgressiveText(txt)          
+                speakText(txt, st.language, "", st.speed, 1.0, 1.0);                
+            }
+            else {
+                let el = document.getElementById('content-without-close');
+                
+                if(el) {                    
+                    let txt = el.innerText;    
+                    txt = cleanFullText(txt);     
+                    txt = ttsProgressiveText(txt)                
                     speakText(txt, st.language, "", st.speed, 1.0, 1.0);
                 } 
             }                           
@@ -1779,7 +2076,7 @@ headerURLSetPage();
 
     // This function is defined outside of enhancedClozesMain because it is used on the back side of the card as well
     function toggleCloze(elem, displayOption) {
-
+        
         if (elem == null) return
 
         // if the element is not a cloze get its ancestor cloze
@@ -1820,17 +2117,31 @@ headerURLSetPage();
         if (displayOption == 'answer' || (displayOption == 'toggle' && $(cloze).attr('show-state') == 'hint')) {
             $(cloze).attr('show-state', 'answer');
             $(cloze).html(answer);    
-            if(st.soundEnabled) {
-                let txt = answer;
+            if(st.soundEnabled && !noSoundTTSInToggleCloze) {
+                let txt = "";
+                if(openBack) {
+                    if(allGenuineCloze=="") {
+                        txt = answer;
+                        allGenuineCloze = txt;
+                    }
+                    else {
+                        txt = allGenuineCloze + ". " + answer;
+                        allGenuineCloze = txt;
+                    }
+                }
+                else {
+                    txt = answer;
+                }
+                
                 //console.log("ttssoundall");
                 //console.log("st.speed="+String(st.speed));
                 //console.log("st.language="+String(st.language));
                 speakText("", ""); // stop
+                txt = cleanFullText(txt);
                 speakText(txt, st.language, "", st.speed, 1.0, 1.0);            
             }
             
-        } else if (displayOption == 'hint' || (displayOption == 'toggle' && $(cloze).attr('show-state') == 'answer')) {
-            speakText("", ""); // stop
+        } else if (displayOption == 'hint' || (displayOption == 'toggle' && $(cloze).attr('show-state') == 'answer')) {            
             $(cloze).attr('show-state', 'hint');
             hint = '&#8199;[&#8239;' + '<span class="clozehint" onclick="handleHintClick(event);">'+hint+'</span>';
             
@@ -1859,7 +2170,29 @@ headerURLSetPage();
             hint += '&#8239;]&#8199;';
             $(cloze).html(hint);
             
+            if(st.soundEnabled && !noSoundTTSInToggleCloze && st.soundBefore && (loadingСomplete || ($(cloze).attr('class') == 'genuine-cloze')) ) {
+                let txt = "";
+                if(!loadingСomplete) {
+                    if(allGenuineCloze=="") {
+                        txt = answer;
+                        allGenuineCloze = txt;
+                    }
+                    else {
+                        txt = allGenuineCloze + ". " + answer;
+                        allGenuineCloze = txt;
+                    }
+                }
+                else {
+                    txt = answer;
+                }
+                
+                speakText("", ""); // stop
+                txt = cleanFullText(txt);
+                speakText(txt, st.language, "", st.speed, 1.0, 1.0);            
+            }
+            
         }
+        
 
         // rerun mathjax on the document so that the cloze text gets formatted
         // ... for MathJax 2
@@ -1875,6 +2208,7 @@ headerURLSetPage();
 
 
 enhancedClozesMain();
+
     
 </script>
 
@@ -1887,4 +2221,308 @@ enhancedClozesMain();
     cleanHtml = cleanHtml.replace(regex, '$1');
   }
   document.getElementById('content-without-close').innerHTML = cleanHtml;
+</script>
+
+
+<!-- PREVIEW FOR LARGE IMAGES -->
+<script>
+(function() {
+    var widthLargeImg = 640;
+    if (window.__imagePreviewerLoaded) return;
+    window.__imagePreviewerLoaded = true;
+   
+    // ---------- Overlay ----------
+    var overlay = document.createElement('div');
+    overlay.id = 'image-preview-overlay';
+    overlay.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 99999;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        padding: 10px;
+        box-sizing: border-box;
+        cursor: default;
+    `;
+
+    var imgContainer = document.createElement('div');
+    imgContainer.style.cssText = `
+        position: relative;
+        max-width: 100%;
+        max-height: 100%;
+        overflow: auto;        
+        cursor: grab;
+    `;
+    overlay.appendChild(imgContainer);
+
+    // ---------- Close button ----------
+    var closeBtn = document.createElement('span');
+    closeBtn.textContent = '❌';
+    closeBtn.style.cssText = `
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        font-size: 16px;
+        color: white;
+        cursor: pointer;
+        z-index: 100000;
+        font-family: monospace;
+        user-select: none;
+        transition: transform 0.2s;       
+        opacity: 0.5;
+        padding: 5px;
+        border-radius: 8px;
+        line-height: 1;
+        background: rgba(0,0,0,0.4);
+    `;
+    closeBtn.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.2)';
+        this.style.background = 'rgba(120,0,0,0.7)';
+    });
+    closeBtn.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+        this.style.background = 'rgba(0,0,0,0.4)';
+    });
+    overlay.appendChild(closeBtn);
+
+    document.body.appendChild(overlay);
+
+    // ---------- Variables для drag-to-scroll ----------
+    var isDragging = false;
+    var startX = 0;
+    var startY = 0;
+    var startScrollLeft = 0;
+    var startScrollTop = 0;
+    var dragDistance = 0; // to determine if there was a drag
+
+    // ---------- Opening ----------
+    window.openPreview = function (img) {
+        imgContainer.innerHTML = '';
+
+        const newImg = document.createElement('img');
+        newImg.src = img.src;
+        newImg.alt = img.alt || '';
+        newImg.title = img.title || '';
+        newImg.style.cssText = `
+            max-width: 1920px;
+            max-height: none;
+            height: auto;
+            width: auto;
+            left: 0;
+            right: 0;
+            display: block;            
+            pointer-events: none;
+            user-select: none;
+        `;
+        newImg.dataset.previewProcessed = 'true';
+        imgContainer.appendChild(newImg);
+
+        overlay.style.display = 'flex';
+        imgContainer.scrollTop = 0;
+        imgContainer.scrollLeft = 0;
+    }
+    
+
+    
+     
+
+    // ---------- Closing ----------
+    window.closePreview = function () {
+        overlay.style.display = 'none';
+        imgContainer.innerHTML = '';
+        isDragging = false;
+        imgContainer.style.cursor = 'grab';
+    }
+
+
+    // ---------- Closing events ----------
+    closeBtn.addEventListener('click', window.closePreview);
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay.style.display === 'flex') {
+            window.closePreview();
+        }
+    });
+
+    // ---------- Drag-to-scroll ----------
+    imgContainer.addEventListener('mousedown', function(e) {
+        // Left button only
+        if (e.button !== 0) return;
+
+        // We check if there is an image and it is larger than the container (scrolling is required)
+        const img = imgContainer.querySelector('img');
+        if (!img) return;
+        // If the image is smaller than the container, no scrolling is needed
+        if (imgContainer.scrollHeight <= imgContainer.clientHeight &&
+            imgContainer.scrollWidth <= imgContainer.clientWidth) {
+            return;
+        }
+
+        isDragging = true;
+        dragDistance = 0;
+        startX = e.clientX;
+        startY = e.clientY;
+        startScrollLeft = imgContainer.scrollLeft;
+        startScrollTop = imgContainer.scrollTop;
+        imgContainer.style.cursor = 'grabbing';
+        imgContainer.style.userSelect = 'none';
+        e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        dragDistance = Math.sqrt(dx*dx + dy*dy);
+        imgContainer.scrollLeft = startScrollLeft - dx;
+        imgContainer.scrollTop = startScrollTop - dy;
+        e.preventDefault();
+    });
+
+    document.addEventListener('mouseup', function(e) {
+        if (isDragging) {
+            isDragging = false;
+            imgContainer.style.cursor = 'grab';
+            imgContainer.style.userSelect = '';
+            // If the dragging was significant, we do not allow the double click to work
+            if (dragDistance > 5) {
+                // We cancel the possible next one dblclick
+                // Just remember that there was a drag
+            }
+        }
+    });
+
+    // ---------- Double click with drag check ----------
+    imgContainer.addEventListener('dblclick', function(e) {
+        // If there was dragging (movement more than 5px), do not close
+        if (dragDistance > 5) {
+            dragDistance = 0;
+            return;
+        }
+        window.closePreview();
+    });
+            
+    
+    // ---------- Image processing ----------
+    window.processImages = function () {
+        document.querySelectorAll('img').forEach(img => {
+            
+            if (img.naturalWidth <= widthLargeImg) return;
+            if (img.closest('#image-preview-overlay')) return;
+            if (img.dataset.previewProcessed) return;
+            img.dataset.previewProcessed = 'true';
+            
+            const wrapper = document.createElement('div');
+            wrapper.style.cssText = `
+                display: inline-block;
+                position: relative;
+                max-width: 100%;
+            `;
+
+            img.parentNode.insertBefore(wrapper, img);
+            wrapper.appendChild(img);
+
+            const btn = document.createElement('span');            
+            btn.setAttribute('aria-hidden', 'true');
+            btn.setAttribute('role', 'presentation');
+            
+            // Create SVG instead of text "+"
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('width', '32');
+            svg.setAttribute('height', '32');
+            svg.setAttribute('aria-hidden', 'true');
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z');
+            path.setAttribute('fill', 'white');
+            svg.appendChild(path);
+            btn.appendChild(svg);
+            
+            btn.style.cssText = `
+                position: absolute;
+                bottom: 4px;
+                right: 4px;
+                background: rgba(0,0,0,0.6);
+                line-height: 0.7;
+                color: white;
+                /* padding: 4px 8px; */
+                border-radius: 4px;
+                font-size: 20px;
+                cursor: pointer;
+                user-select: none;
+                z-index: 10;
+                transition: background 0.2s;
+                opacity: 0.5;
+            `;            
+            
+            btn.addEventListener('mouseenter', function() {
+                this.style.background = 'rgba(0,0,0,0.85)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(0,0,0,0.6)';
+            });
+            
+            
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const imgEl = this.parentNode.querySelector('img');
+                if (imgEl) window.openPreview(imgEl);
+            });
+            
+            
+            
+            wrapper.appendChild(btn);
+        });
+        
+       
+        
+    }
+
+    // ---------- Launch ----------
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', window.processImages);
+    } else {
+        window.processImages();
+    }
+    
+    
+    // ---------- Dynamic images ----------
+    let processTimer = null;
+    const observer = new MutationObserver(function(mutations) {
+        // Checking whether nodes containing images have been added
+        let hasNewImages = false;
+        for (const mutation of mutations) {
+            if (mutation.type === 'childList' && mutation.addedNodes.length) {
+                for (const node of mutation.addedNodes) {
+                    if (node.nodeType === 1) { // element
+                        if (node.tagName === 'IMG' || node.querySelector('img')) {
+                            hasNewImages = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (hasNewImages) break;
+        }
+        if (hasNewImages) {
+            //console.log(" if (hasNewImages)");
+            // Resetting the previous timer
+            if (processTimer) clearTimeout(processTimer);
+            // We start processing after 400 ms so that the browser has time to insert images
+            processTimer = setTimeout(processImages, 400);
+        }
+    });
+    
+    observer.observe(document.body, { childList: true, subtree: true });
+   
+
+})();
+
+
+    
 </script>

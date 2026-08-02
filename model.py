@@ -66,7 +66,23 @@ def set_version(front: str, version: Tuple[int, ...]) -> str:
     )
 
 
+from pathlib import Path
+import shutil
+
+def ensure_media_files():
+    src_dir = Path(__file__).parent / "note_type" / "media"
+    dst_dir = Path(mw.col.media.dir())
+
+    for src in src_dir.iterdir():
+        if src.is_file():
+            dst = dst_dir / src.name
+            if not dst.exists():
+                shutil.copy2(src, dst)
+
+        
 def add_or_update_model() -> None:
+    ensure_media_files()
+
     model = mw.col.models.by_name(MODEL_NAME)
     if not model:
         mw.col.models.add(enhanced_cloze())
