@@ -73,6 +73,10 @@ When creating or updating a card type, a 0.5-second silent file will be saved: "
 
 Some button names have been shortened to fit onto the Android screen for greater convenience.
 
+#### ATTENTION!
+If you previously installed this addon, then go to the menu "Tools" -> "Cloze TTS-Input" and click on the "Reset" item
+
+If a card freezes, duplicates may appear later. So either check the number of cards in your deck or simply periodically click "Tools" -> "Check Database"
 
 #### HELP AND SUPPORT
 
