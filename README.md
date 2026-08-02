@@ -31,6 +31,49 @@ This add-on's settings are located in a separate tab. You can disable the floati
 
 This add-on can be similar to the standard "Enhanced Cloze" at any time, but if a particular map requires careful text entry, it can be quickly toggled using the buttons below. Opening a "Cloze" field is only announced if TTS is enabled. If both are disabled, only the "Hide all" button remains available, which is useful when there are many fields or when you're using AnkiDroid and therefore can't access keyboard hotkeys.
 
+**Added since version 1.15, date: 2026-08-02**
+
+They asked to display the text in the center.
+
+<img width="1027" height="255" alt="image" src="https://github.com/user-attachments/assets/812f2854-e205-4fa4-968e-105cba2c367e" />
+
+However, if there's more text after that, everything will be left-aligned.
+
+<img width="1007" height="320" alt="image" src="https://github.com/user-attachments/assets/ed0dd894-79a0-41f7-bf79-5cbc76486887" />
+
+The card width is limited to 640 pixels. This is done for ease of reading on very wide screens. You can change this parameter in CSS, like others:
+
+```
+.card {
+    --bg-card: #bfbfbf; 
+    --bg-card-box: #effff9;
+    --bg-card-content: white;
+    --bg-controls: #9d9d9d; 
+    --color-font: black;
+    --card-box-max-width: 640px; /* maximum card width */
+```
+
+The card will now have a hint indicating which side it is. The back side is also circled to make sure you don't forget.
+
+<img width="996" height="297" alt="image" src="https://github.com/user-attachments/assets/144499dc-cc92-45f7-bff1-5598cd66f0c2" />
+
+Some useful information about the card will be displayed at the top center in Anki and Ankidroid (but not on ankiuser.net).
+
+The front of the card will no longer display information fields; everything will be displayed on the back.
+
+If an image is hidden, it can be revealed like text. Large images may display a button allowing you to enlarge the image (maximum 1920 pixels).
+
+<img width="980" height="813" alt="image" src="https://github.com/user-attachments/assets/d0e85633-945b-4233-9d7b-95ab800ee067" />
+
+A new "tts↤" button has been added that will play backwards with repeats. This means it will repeat the last word twice, then the next two words twice, and so on (for a total of five words). If there are many words, it may repeat two or even three words at a time. Pimsleur has a similar method, and there's an interesting add-on that helps with practicing and editing audio using the same method ( [link:](https://ankiweb.net/shared/info/1197817101) )
+
+A new "[🔇]" button has been added, which is usually disabled at the beginning because it's rarely needed. It also allows you to announce the field when closing it.
+
+When creating or updating a card type, a 0.5-second silent file will be saved: "_05s.mp3." This file is necessary to both pause the card at the beginning (the Bluetooth headphone signal delay is typically 0.3 seconds) and to allow the ability to pause any sounds on the card by pressing the "⏹" button.
+
+Some button names have been shortened to fit onto the Android screen for greater convenience.
+
+
 #### HELP AND SUPPORT
 
 **Please do not use reviews for bug reports or support requests.**<br>
@@ -39,6 +82,7 @@ I don't get notified of your reviews, and properly troubleshooting an issue thro
 
 
 #### VERSIONS
+- 1.15, date: 2026-08-02. The design has been updated. The ability to voice a field before opening it has been added. The ability to voice a TTS in reverse, repeating twice (a method for better memorization) has been added. Image viewing is now possible in larger sizes.
 - 1.14, date: 2026-07-15. First release. The number is from the modified addon.
 
 
