@@ -5,6 +5,7 @@ import aqt.addons
 from aqt import mw
 from aqt.qt import *
 from aqt.utils import tooltip, showText, saveGeom, restoreGeom
+from PyQt6.QtWidgets import QPlainTextEdit
 
 from .errors import InvalidConfigValueError
 
@@ -255,7 +256,8 @@ class ConfigLayout(QBoxLayout):
         return combobox
 
     def text_input(
-        self, key: str, description: Optional[str] = None, tooltip: Optional[str] = None
+        self, key: str, description: Optional[str] = None,
+        tooltip: Optional[str] = None, description_Top = False
     ) -> QLineEdit:
         "For string config"
         line_edit = QLineEdit()
@@ -276,11 +278,58 @@ class ConfigLayout(QBoxLayout):
         if description is not None:
             row = self.hlayout()
             row.text(description, tooltip=tooltip)
-            row.space(7)
+            if description_Top:
+                row = self.hlayout()
+            else:
+                row.space(7)
             row.addWidget(line_edit)
         else:
             self.addWidget(line_edit)
         return line_edit
+
+
+    def multiline_text_input(
+        self,
+        key: str,
+        description: Optional[str] = None,
+        tooltip: Optional[str] = None,
+        height = 80,
+    ) -> QPlainTextEdit:
+        "For multiline string config"
+
+        text_edit = QPlainTextEdit()
+
+        text_edit.setFixedHeight(height)
+        text_edit.setMinimumHeight(height)
+
+        if tooltip is not None:
+            text_edit.setToolTip(tooltip)
+
+        def update() -> None:
+            val = self.conf.get(key)
+            if not isinstance(val, str):
+                raise InvalidConfigValueError(key, "string", val)
+            text_edit.setPlainText(val)
+
+        self.widget_updates.append(update)
+
+        def setValToConf():
+            return text_edit.toPlainText().replace("\n", " ")            
+
+
+        text_edit.textChanged.connect(
+            lambda: self.conf.set(key, setValToConf())
+        )
+
+        if description is not None:
+            row = self.hlayout()
+            row.text(description, tooltip=tooltip)            
+            row = self.hlayout()
+            row.addWidget(text_edit)
+        else:
+            self.addWidget(text_edit)
+
+        return text_edit
 
     def number_input(
         self,

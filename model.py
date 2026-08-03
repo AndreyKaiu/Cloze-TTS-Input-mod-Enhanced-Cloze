@@ -4,7 +4,8 @@ from typing import Dict, Optional, Tuple, Union
 
 from aqt import mw
 from aqt.gui_hooks import profile_did_open, sync_did_finish
-from aqt.utils import askUser
+from aqt.utils import askUser, tooltip
+
 
 from .config import conf
 from .constants import MODEL_NAME, NOTE_TYPE_DIR, UPDATE_MSG
@@ -38,7 +39,9 @@ def setup_maybe_update_model_on_startup() -> None:
 
 
 def _new_version_available() -> bool:
-    return current_version() is None or current_version() < incoming_version()
+    current = current_version()
+    incoming = incoming_version()
+    return current is None or current < incoming
 
 
 def current_version() -> Optional[Tuple[int, ...]]:
@@ -86,73 +89,24 @@ def add_or_update_model() -> None:
     model = mw.col.models.by_name(MODEL_NAME)
     if not model:
         mw.col.models.add(enhanced_cloze())
+        tooltip(f"Addon 1599302255: Add model: {MODEL_NAME}", period=3000)
         return
 
-    if not _new_version_available():
+    if not _new_version_available():        
         return
 
     if current_version() is None:
         update_from_unnamed_version()
         return
 
-    # for the front template, update the code part, the version number and the config on the front template,
-    # keep the rest as it is so that users can customize the other parts of the template
-    seperator = "<!-- ENHANCED_CLOZE -->"
-    cur_front = model["tmpls"][0]["qfmt"]
-    incoming_front = enhanced_cloze()["tmpls"][0]["qfmt"]
-
-    cur_sep_m = re.search(seperator, cur_front)
-    incoming_sep_m = re.search(seperator, incoming_front)
-    if not cur_sep_m:
-        print("Could not find seperator comment, replacing whole front template")
-        model["tmpls"][0]["qfmt"] = incoming_front
-    else:
-        cur_before_sep = cur_front[: cur_sep_m.start()]
-        incoming_after_sep = incoming_front[incoming_sep_m.end() :]
-        new_front = f"{cur_before_sep}{seperator}{incoming_after_sep}"
-        new_front = set_version(new_front, incoming_version())
-        new_front = maybe_add_config_option(
-            new_front,
-            "animateScroll",
-            "var animateScroll = true",
-            "scrollToClozeOnToggle",
-        )
-        new_front = maybe_add_config_option(
-            new_front,
-            "showHintsForPseudoClozes",
-            "var showHintsForPseudoClozes = true",
-            "animateScroll",
-        )
-        new_front = maybe_add_config_option(
-            new_front,
-            "underlineRevealedPseudoClozes",
-            "var underlineRevealedPseudoClozes = true",
-            "showHintsForPseudoClozes",
-        )
-        new_front = maybe_add_config_option(
-            new_front,
-            "underlineRevealedGenuineClozes",
-            "var underlineRevealedGenuineClozes = true",
-            "underlineRevealedPseudoClozes",
-        )
-        new_front = maybe_add_config_option(
-            new_front,
-            "revealPseudoClozesByDefault",
-            "var revealPseudoClozesByDefault = false",
-            "underlineRevealedGenuineClozes",
-        )
-        new_front = maybe_add_config_option(
-            new_front,
-            "swapLeftAndRightBorderActions",
-            "var swapLeftAndRightBorderActions = false",
-            "revealPseudoClozesByDefault",
-        )
-        model["tmpls"][0]["qfmt"] = new_front
+    # update the front template
+    model["tmpls"][0]["qfmt"] = enhanced_cloze()["tmpls"][0]["qfmt"]
 
     # update the back template
     model["tmpls"][0]["afmt"] = enhanced_cloze()["tmpls"][0]["afmt"]
 
-    mw.col.models.update_dict(model)
+    mw.col.models.update_dict(model, skip_checks=True)
+    tooltip(f"Addon 1599302255: OK! add_or_update_model()", period=3000)
 
 
 def maybe_add_config_option(

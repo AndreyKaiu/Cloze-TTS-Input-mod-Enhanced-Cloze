@@ -90,15 +90,33 @@ def _general_tab(conf_window: ConfigWindow) -> None:
     tabMod.checkbox("ttsSoundEnable", "Enable voice-over using TTS")
     tabMod.checkbox("inputEnable", "Allow text input field")
     tabMod.checkbox("floatingPanelEnable", "Allow floating panel when selecting text")
+    tabMod.checkbox("ttsSoundBefore", "Voice a closed field")
+
+    
     
     tabMod.stretch()
+
+
+    tabAI = conf_window.add_tab("+ AI")        
+    tabAI.space(5)
+      
+    tabAI.text("AI query settings (do not remove %% parameters)", bold=True)
+    tabAI.hseparator()
+
+    tabAI.text_input("aiUserLanguage", "User native language", description_Top=True)
+    tabAI.text_input("aiUserLearningLanguage", "User learning language", description_Top=True)
+    tabAI.multiline_text_input("aiTask1", "Description of the task for AI", height=80)
+    tabAI.text_input("aiTranslated", "Text to be translated", description_Top=True)
+    tabAI.multiline_text_input("aiTask2", "Detailed description of the task for AI")
+
+    tabAI.stretch()
     
     
     tabA = conf_window.add_tab("About")
     txtAuthors = """
     <p>
     Author of the addon modification: <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
-    Addon version: 1.15, date: 2026-08-02<br>
+    Addon version: 1.16, date: 2026-08-03<br>
     <br>
     See my other addons and decks here: <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
     <br>

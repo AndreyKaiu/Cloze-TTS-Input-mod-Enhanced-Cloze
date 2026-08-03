@@ -1,4 +1,4 @@
-<!-- VERSION 1.15 mod kaiu -->
+<!-- VERSION 1.16 mod kaiu -->
 <script>
 var scrollToClozeOnToggle=true
 var animateScroll=true
@@ -15,25 +15,25 @@ var googleTranslateIntoLanguage="en"
 var ttsSoundEnable=true
 var inputEnable=false
 var floatingPanelEnable=true
+var ttsSoundBefore=false
+var aiUserLanguage="My native language (country or language code): %PARLNG%"
+var aiUserLearningLanguage="I'm learning a foreign language (country or language code): %PARLNG%"
+var aiTask1="You will be given a text in a foreign language and will need to translate it into my native language. Your answer must be in my native language."
+var aiTranslated="Text to be translated: %PARTXT%"
+var aiTask2="Repeat this text in your answer on a separate line.  Give the translation of this text on a separate line below. If the text is short, no more than 3 words, then give an example of usage on another separate line (preferably a simple, non-complex sentence). On the line below, give a translation of the example indicated on the line above. On another line below, describe what rules are in this text; perhaps you can tell us some specific features about this text so that it would be useful for those who are just beginning to learn this foreign language. When you give an answer, you don't need any additional words, like this is a translation, and this is an example, except for the last line where you describe the rules, where you can use different words for clarification."
 </script>
 <!-- CONFIG END -->
 
 <!-- ADDITIONAL CONFIG -->
 <script> 
 // Below, specify different names if you have many types of notes.
-var ttsSoundBefore=false;
 var STORAGE_KEY = 'anki_Cloze_TTS_Input';
-var aiUserLanguage="My native language (country or language code): %PARLNG%"
-var aiUserLearningLanguage="I'm learning a foreign language (country or language code): %PARLNG%"
-var aiTask1 = "You will be given a text in a foreign language and will need to translate it into my native language. Your answer must be in my native language."
-var aiTranslated = "Text to be translated: %PARTXT%"
-var aiTask2="\nRepeat this text in your answer on a separate line.\nGive the translation of this text on a separate line below.\nIf the text is short, no more than 3 words, then give an example of usage on another separate line (preferably a simple, non-complex sentence).\nOn the line below, give a translation of the example indicated on the line above.\nOn another line below, describe what rules are in this text; perhaps you can tell us some specific features about this text so that it would be useful for those who are just beginning to learn this foreign language.\nWhen you give an answer, you don't need any additional words, like this is a translation, and this is an example, except for the last line where you describe the rules, where you can use different words for clarification."
 </script>
 
 <p style="display: none;" class="sound05">[sound:_05s.mp3]</p>
 
 <div class="card-box">
-<!-- <div style="display: relative; left: 0px;">FRONT</div> -->
+
 <div id="cardInfo">
 <span id="CardLapses"></span>&nbsp;&nbsp;<span id="CardReps"></span>&nbsp;&nbsp;<span id="CardMod"></span>&nbsp;&nbsp;<span id="CardInterval"></span>&nbsp;&nbsp;<span id="CardTime1"></span>&nbsp;&nbsp;<span id="CardTime3"></span>
 </div>
@@ -41,9 +41,6 @@ var aiTask2="\nRepeat this text in your answer on a separate line.\nGive the tra
 {{#Header}}<div id="f_header">{{#HeaderURL_filepdf#page=}}<a href="{{text:HeaderURL_filepdf#page=}}" target="_blank">{{/HeaderURL_filepdf#page=}}{{Header}}{{#HeaderURL_filepdf#page=}}<span id="pagePdf"></span></a>{{/HeaderURL_filepdf#page=}}</div>{{/Header}}
 
 <div class="card-content">
-
-
-
     <div class="divcenter">   
         <div id="main-section" class="content">
             <!-- this element will contain the actual content - the enhanced clozes -->
@@ -141,13 +138,12 @@ var aiTask2="\nRepeat this text in your answer on a separate line.\nGive the tra
  
 </div> 
 
-{{#Front Extra}}<div class="divcenter"><div class="content">{{Front Extra}}</div></div>{{/Front Extra}}   
+{{#Front Extra}}<div class="divcenter"><div class="content">{{Front Extra}}</div></div>{{/Front Extra}}
 
 </div>
 
 
 
-<!-- ENHANCED_CLOZE -->
 <span id="enhanced-cloze-content" style="display:none">{{Content}}</span>
 <span style="display:none;" id="edit-clozes">{{edit:cloze:Content}}</span>
 <!-- prevent Anki from complaining about clozes not being used as clozes -->
@@ -2526,3 +2522,4 @@ enhancedClozesMain();
 
     
 </script>
+<!-- ENDVERSION 1.16 mod kaiu -->
