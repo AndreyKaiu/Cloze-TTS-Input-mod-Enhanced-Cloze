@@ -73,6 +73,15 @@ When creating or updating a card type, a 0.5-second silent file will be saved: "
 
 Some button names have been shortened to fit onto the Android screen for greater convenience.
 
+**Added since version 1.16, date: 2026-08-03**
+
+They finally asked to move the AI ​​settings to a separate tab. This is for those who want to customize things.
+
+<img width="779" height="779" alt="image" src="https://github.com/user-attachments/assets/79a59379-3113-4ad5-b060-5e0b9a40ab37" />
+
+Fixed a bug with updating fields.
+
+
 #### ATTENTION!
 If you previously installed this addon, then go to the menu "Tools" -> "Cloze TTS-Input" and click on the "Reset" item
 
@@ -86,6 +95,7 @@ I don't get notified of your reviews, and properly troubleshooting an issue thro
 
 
 #### VERSIONS
+- 1.16, date: 2026-08-02. AI settings in a separate tab.
 - 1.15, date: 2026-08-02. The design has been updated. The ability to voice a field before opening it has been added. The ability to voice a TTS in reverse, repeating twice (a method for better memorization) has been added. Image viewing is now possible in larger sizes.
 - 1.14, date: 2026-07-15. First release. The number is from the modified addon.
 
