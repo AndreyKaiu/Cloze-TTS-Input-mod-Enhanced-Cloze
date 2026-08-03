@@ -87,6 +87,8 @@ If you previously installed this addon, then go to the menu "Tools" -> "Cloze TT
 
 If a card freezes, duplicates may appear later. So either check the number of cards in your deck or simply periodically click "Tools" -> "Check Database"
 
+If you use sounds in the "Content" field, the autoplay will repeat three times (this cannot be changed at this time). If you don't want the sound to repeat three times, place the sound files in the "Front Extra" field (the field is shown below).
+
 #### HELP AND SUPPORT
 
 **Please do not use reviews for bug reports or support requests.**<br>
