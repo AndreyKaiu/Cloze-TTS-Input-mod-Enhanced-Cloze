@@ -109,9 +109,9 @@ You can hide specific parts of any image on a card by installing the ["Simple Im
 
 Since a "Cloze TTS-Input" note may contain hidden text segments with different languages ​​for text-to-speech (TTS) playback, a feature has been added to the prompt settings that allows you to specify both the language and the playback speed. Adjusting the speed is useful because you might prefer to listen to your native language at a faster pace, while a foreign language may sometimes need to be slowed down. Example: "::$ru07 hint" — Russian TTS at a speed of 0.7. Following the "$" symbol, you can specify a two-character language code (ar, bg, br, cn, de, es, fr, gb, it, jp, kr, pl, pt, ro, ru, tr, uk, us), optionally followed by two characters representing the speed. For instance, specifying the speed as "20" actually corresponds to a speed of "2.0".
 
+Please excuse any potential errors. I cannot guarantee that everything will work perfectly. I could have released this version three weeks ago, but there are always bugs to fix and improvements to be made. I haven’t documented every single detail—for instance, I added an animation for when it opens, but I didn’t mention it here. It’s not a major feature, but some might enjoy it, so feel free to try it out and see for yourself.
 
-
-
+Don’t be afraid to ask questions if you can’t find something or don’t understand a part of the user manual (which is included on the card itself). It’s possible that someone else will see your question, which might save them from having to send me the same inquiry via email.
 
 
 #### ATTENTION!
