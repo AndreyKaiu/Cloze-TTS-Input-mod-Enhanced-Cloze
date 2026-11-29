@@ -103,7 +103,11 @@ Fixed a bug with updating fields.
 
 The settings for this add-on could previously be found under "Tools" -> "Cloze TTS-Input". Since translations into several languages ​​(11 in total) are now available, the name might appear slightly different—though "Cloze TTS-Input" itself should still be present.
 
-You may have noticed a slight change in the button design. A "👂" button has been added, allowing you to identify words by ear. Other buttons have been included that not only collapse or expand the `[]` block, but—when long-pressed—can also hide the text itself, making it easier to test your recall of the entire piece of information. Additionally, a dedicated settings button has been added, housing several further configuration options.
+The button design has been slightly updated. A "👂" button has been added, allowing you to identify a word by listening to it. Other buttons have been included that not only hide or expand the `[]` block, but—when long-pressed—can also hide the surrounding text, making it easier to test your recall of the entire piece of information. A dedicated settings button has also been added, housing a number of additional configuration options.
+
+You can hide specific parts of any image on a card by installing the "Simple Image Occlusion" add-on. Simply select the image—along with some text before and after it—and click the "Simple Image Occlusion" button. If there is no text near the image, place it between two hyphens ("-") as a temporary measure; this helps prevent errors when inserting the image back into the card after you have finished editing it with the add-on. Each image will be wrapped in a `<div class="sio-image-container">` tag, and the image itself will be assigned the class `sio-image` (i.e., `<img class="sio-image"`). While you don’t necessarily need to interact with the HTML code, having some knowledge of HTML is helpful for troubleshooting if a card doesn't display as expected. For easier management of fields containing large amounts of text, I created an add-on called "Browser search result highlighter - mod kaiu 2026"—I recommend giving it a try.
+
+
 
 
 
