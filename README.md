@@ -13,6 +13,8 @@ The cards from the examples above look like this:
 
 <img width="1327" height="896" alt="2" src="https://github.com/user-attachments/assets/cdba6bf1-13df-4916-8483-2e66e79ba2af" />
 
+The language displayed on the card depends on your browser's preferred language setting. Hover your mouse cursor over the buttons and wait a moment for a tooltip to appear.
+
 You'll be shown a text with "close" fields for entering text (click in the middle) or opening it (click on the edges). A title or number may be displayed at the top to make it clear what you're studying. If a link to a source is provided, clicking on the title will open the website or PDF file on the relevant page. To avoid distractions from studying, the title and information below are grayed out.
 
 At the bottom of each card, you can find a brief summary in various languages. Yes, I know it’s quite long—but I wanted to cover the most important points, so please forgive me. 
