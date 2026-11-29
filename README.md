@@ -13,15 +13,17 @@ The cards from the examples above look like this:
 
 <img width="1327" height="896" alt="2" src="https://github.com/user-attachments/assets/cdba6bf1-13df-4916-8483-2e66e79ba2af" />
 
+You'll be shown a text with "close" fields for entering text (click in the middle) or opening it (click on the edges). A title or number may be displayed at the top to make it clear what you're studying. If a link to a source is provided, clicking on the title will open the website or PDF file on the relevant page. To avoid distractions from studying, the title and information below are grayed out.
 
+At the bottom of each card, you can find a brief summary in various languages. Yes, I know it’s quite long—but I wanted to cover the most important points, so please forgive me. 
 
+Starting with version 1.17, many changes have been introduced:
 
+- The ability to save your flashcard as an HTML file (ideally via the ankiuser.net website) so it can be shared with someone who doesn’t use Anki. This allows others to study your flashcard while also serving as a way to promote Anki itself.
+- The option to set various goals—ranging from simple to complex—lets you tailor the flashcard to your current stage of study.
+- The ability to temporarily hide specific parts of an image, similar to how you might mask text (simply select an image—along with any surrounding text—and click the button provided by the "Simple Image Occlusion" add-on).
 
-
-
-<img width="480" alt="1" src="https://github.com/user-attachments/assets/0450dda2-f68e-4e22-86d1-eb127d1e2565" />
-
-You'll be shown a text with "close" fields for entering text (click in the middle) or opening it (click on the edges). A title or number may be displayed at the top to make it clear what you're studying. If a link to a source is provided, clicking on the title will open the website or PDF file on the relevant page. To avoid distractions from studying, the title and information below are grayed out. "Note" and other fields appear below to inform you that turning the card over will take you to that information.
+See below for a description of what was included in previous versions:
 
 The buttons at the very bottom serve the following purposes: Read the entire test or a marked section of the text aloud at a set speed and in a set TTS language; enable or disable TTS; clear all input fields; enable or disable text input mode; and close all "close" fields (so you can retest your knowledge).
 
