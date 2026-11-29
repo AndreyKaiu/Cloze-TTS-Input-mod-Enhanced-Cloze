@@ -1,0 +1,130 @@
+!!! === $ $ ; setting, block separator, variable start and end, comment start marker
+=== q_General
+عام
+=== q_Border_Actions
+إجراءات الحدود
+=== q_swapLeftAndRightBorderActions
+تبديل إجراءات الحد الأيسر والأيمن
+=== q_Cloze_Style
+نمط الحذف
+=== q_underlineRevealedPseudoClozes
+وضع خط تحت الحذوفات الزائفة المكشوفة
+=== q_underlineRevealedGenuineClozes
+وضع خط تحت الحذوفات الحقيقية المكشوفة
+=== q_Cloze_Behavior
+سلوك الحذف
+=== q_showHintsForPseudoClozes
+إظهار التلميحات للحذوفات الزائفة
+=== q_revealPseudoClozesByDefault
+إظهار الحذوفات الزائفة افتراضيًا
+=== q_Auto_Scroll_to_relevant_cloze
+التمرير التلقائي إلى الحذف ذي الصلة
+=== q_scrollToClozeOnToggle
+التمرير إلى الحذف عند تبديل حالته
+=== q_animateScroll
+تحريك التمرير
+=== q_Shortcut
+اختصار
+=== q_Shorcuts
+اختصارات
+=== q_revealNextGenuineClozeShortcut
+اختصار لإظهار الحذف الحقيقي التالي
+=== q_revealAllGenuineClozesShortcut
+اختصار لإظهار جميع الحذوفات الحقيقية
+=== q_revealNextPseudoClozeShortcut
+اختصار لإظهار الحذف الزائف التالي
+=== q_revealAllPseudoClozesShortcut
+اختصار لإظهار جميع الحذوفات الزائفة
+=== q_add_mod
++ تعديل
+=== q_googleTranslateIntoLanguage
+حرفان من رمز لغتك الأم (مثل en وما شابه)
+=== q_voice_over_using_tts
+تفعيل التعليق الصوتي باستخدام تحويل النص إلى كلام (TTS)
+=== q_text_input_field
+السماح بحقل إدخال النص
+=== q_floating_panel
+السماح باللوحة العائمة عند تحديد النص
+=== q_play_when_hidden
+التشغيل عند الإخفاء []
+=== q_playback_mode
+وضع التشغيل: عكسي وتكرار
+=== q_show_once
+إظهار مرة واحدة وعدم الإخفاء مجددًا
+=== q_animation_upon_opening
+الرسوم المتحركة عند الفتح []
+=== q_add_AI
++ الذكاء الاصطناعي
+=== q_do_not_remove_parameters
+إعدادات استعلام الذكاء الاصطناعي (لا تحذف معلمات %%)
+=== q_aiUserLanguage
+اللغة الأم للمستخدم
+=== q_aiUserLearningLanguage
+اللغة التي يتعلمها المستخدم
+=== q_aiTask1
+وصف المهمة للذكاء الاصطناعي
+=== q_aiTranslated
+النص المراد ترجمته
+=== q_aiTask2
+وصف تفصيلي للمهمة للذكاء الاصطناعي
+=== q_About
+حول
+=== q_Reset_Cloze_TTS_note_type
+إعادة تعيين نوع الملاحظة 'Cloze TTS-Input'
+=== q_askUser_Reset_Cloze_TTS_note_type
+سيؤدي هذا إلى إعادة تعيين نوع الملاحظة 'Cloze TTS-Input' إلى نسخته الافتراضية.
+
+ملاحظة: بعد تنفيذ ذلك، ستتطلب المزامنة التالية لبرنامج Anki إجراء مزامنة كاملة مع AnkiWeb.
+
+هل تريد المتابعة؟
+=== q_tooltip_Reset_Cloze_TTS_note_type
+تمت إعادة تعيين نوع الملاحظة 'Cloze TTS-Input' بنجاح.
+=== q_Reset_Cloze_TTS_note_type_styling
+إعادة تعيين تنسيق نوع الملاحظة 'Cloze TTS-Input' (CSS)
+=== q_askUser_Reset_Cloze_TTS_note_type_styling
+سيؤدي هذا إلى إعادة تعيين تنسيق (CSS) نوع الملاحظة 'Cloze TTS-Input' إلى نسخته الافتراضية.
+
+هل تريد المتابعة؟
+=== q_tooltip_Reset_Cloze_TTS_note_type_styling
+تمت إعادة تعيين تنسيق نوع الملاحظة 'Cloze TTS-Input' بنجاح.
+=== q_The_file
+الملف
+=== q_was_not_found
+لم يتم العثور عليه أو تعذّر تحميل محتوياته بشكل صحيح
+=== q_Config
+الإعدادات
+=== q_Config_for
+إعدادات
+=== q_Advanced
+متقدم
+=== q_Restore_Defaults
+استعادة الإعدادات الافتراضية
+=== q_Cancel
+إلغاء
+=== q_Save
+حفظ
+=== q_Invalid_Config_Please_fix
+إعدادات غير صالحة. يُرجى إصلاح المشكلة التالية في محرر الإعدادات المتقدمة.
+=== q_Invalid_Config
+إعدادات غير صالحة
+=== q_Quit_Config
+إغلاق الإعدادات
+=== q_Clear
+مسح
+=== q_txtAuthors
+<p>
+    مؤلف تعديل الإضافة: <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
+    إصدار الإضافة: 1.17، التاريخ: 2026-11-21<br>
+    <br>
+    يمكنك الاطلاع على إضافاتي ومجموعاتي الأخرى هنا: <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
+    <br>
+    هذه الإضافة عبارة عن تعديل للإضافة <a href="https://ankiweb.net/shared/info/1990296174" rel="noopener noreferrer">"Enhanced Cloze (for Anki 2.1)"</a>. يُرجى قراءة جميع المعلومات الموجودة هناك!<br>
+    <br>
+    أود أن أعرب عن امتناني لجميع المؤلفين الذين يطورون الإضافات وبرنامج Anki!
+    <hr>
+   تقوم هذه الإضافة تلقائيًا بتثبيت نوع الملاحظة الجديد "Cloze TTS-Input".<br>
+كما يوحي الاسم، فهو يوفر التعليق الصوتي باستخدام تحويل النص إلى كلام (TTS)، بالإضافة إلى إمكانية إدخال النص للتحقق منه مباشرةً في الحقل. قد يكون التعليق الصوتي مفيدًا عند تعلم اللغات، بينما يتيح لك إدخال النص التحقق من التهجئة الصحيحة لمصطلح (أو كلمة إذا كانت بلغة أجنبية).<br>
+يمكن ضبط الميزات المضافة في علامة التبويب "$q_add_mod$".<br>
+يُرجى ملاحظة أنه لا يمكن أن تكون مفاتيح الاختصار مجرد حرف واحد، لأن ذلك سيتعارض مع إدخال النص!<br>
+تتوفر إعدادات إضافية في تصميم البطاقة، ولكن تخصيصها يتطلب بعض المعرفة على الأقل بلُغتي JavaScript وHTML. إذا أنشأت نسخة من نوع الملاحظة هذا، فستعمل جميع الوظائف دون الحاجة إلى هذه الإضافة، لكن الإضافة نفسها لا يمكنها إدارة سوى نوع الملاحظة "Cloze TTS-Input".
+    </p>

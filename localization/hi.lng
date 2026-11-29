@@ -1,0 +1,130 @@
+!!! === $ $ ; setting, block separator, variable start and end, comment start marker
+=== q_General
+सामान्य
+=== q_Border_Actions
+बॉर्डर क्रियाएँ
+=== q_swapLeftAndRightBorderActions
+बाएँ और दाएँ बॉर्डर की क्रियाओं को बदलें
+=== q_Cloze_Style
+क्लोज़ शैली
+=== q_underlineRevealedPseudoClozes
+दिखाए गए छद्म क्लोज़ को रेखांकित करें
+=== q_underlineRevealedGenuineClozes
+दिखाए गए वास्तविक क्लोज़ को रेखांकित करें
+=== q_Cloze_Behavior
+क्लोज़ व्यवहार
+=== q_showHintsForPseudoClozes
+छद्म क्लोज़ के लिए संकेत दिखाएँ
+=== q_revealPseudoClozesByDefault
+डिफ़ॉल्ट रूप से छद्म क्लोज़ दिखाएँ
+=== q_Auto_Scroll_to_relevant_cloze
+संबंधित क्लोज़ तक स्वचालित स्क्रॉल
+=== q_scrollToClozeOnToggle
+टॉगल करने पर क्लोज़ तक स्क्रॉल करें
+=== q_animateScroll
+स्क्रॉलिंग को एनिमेट करें
+=== q_Shortcut
+शॉर्टकट
+=== q_Shorcuts
+शॉर्टकट
+=== q_revealNextGenuineClozeShortcut
+अगला वास्तविक क्लोज़ दिखाने के लिए शॉर्टकट
+=== q_revealAllGenuineClozesShortcut
+सभी वास्तविक क्लोज़ दिखाने के लिए शॉर्टकट
+=== q_revealNextPseudoClozeShortcut
+अगला छद्म क्लोज़ दिखाने के लिए शॉर्टकट
+=== q_revealAllPseudoClozesShortcut
+सभी छद्म क्लोज़ दिखाने के लिए शॉर्टकट
+=== q_add_mod
++ मॉड
+=== q_googleTranslateIntoLanguage
+अपनी मातृभाषा के भाषा कोड के दो अक्षर (जैसे en आदि)
+=== q_voice_over_using_tts
+TTS का उपयोग करके वॉइस-ओवर सक्षम करें
+=== q_text_input_field
+टेक्स्ट इनपुट फ़ील्ड की अनुमति दें
+=== q_floating_panel
+टेक्स्ट चुनते समय फ़्लोटिंग पैनल की अनुमति दें
+=== q_play_when_hidden
+छिपे होने पर चलाएँ []
+=== q_playback_mode
+प्लेबैक मोड: उल्टा चलाएँ और दोहराएँ
+=== q_show_once
+एक बार दिखाएँ और फिर दोबारा न छिपाएँ
+=== q_animation_upon_opening
+खोलते समय एनीमेशन []
+=== q_add_AI
++ AI
+=== q_do_not_remove_parameters
+AI क्वेरी सेटिंग्स (%% पैरामीटर न हटाएँ)
+=== q_aiUserLanguage
+उपयोगकर्ता की मातृभाषा
+=== q_aiUserLearningLanguage
+उपयोगकर्ता की सीखने वाली भाषा
+=== q_aiTask1
+AI के लिए कार्य का विवरण
+=== q_aiTranslated
+अनुवाद किया जाने वाला टेक्स्ट
+=== q_aiTask2
+AI के लिए कार्य का विस्तृत विवरण
+=== q_About
+परिचय
+=== q_Reset_Cloze_TTS_note_type
+'Cloze TTS-Input' नोट प्रकार रीसेट करें
+=== q_askUser_Reset_Cloze_TTS_note_type
+इससे 'Cloze TTS-Input' नोट प्रकार अपने डिफ़ॉल्ट संस्करण पर रीसेट हो जाएगा।
+
+ध्यान दें: ऐसा करने के बाद, अगली बार Anki सिंक्रनाइज़ करने पर AnkiWeb के साथ पूर्ण सिंक करना आवश्यक होगा।
+
+क्या आप जारी रखना चाहते हैं?
+=== q_tooltip_Reset_Cloze_TTS_note_type
+'Cloze TTS-Input' नोट प्रकार सफलतापूर्वक रीसेट कर दिया गया।
+=== q_Reset_Cloze_TTS_note_type_styling
+'Cloze TTS-Input' नोट प्रकार की स्टाइलिंग (CSS) रीसेट करें
+=== q_askUser_Reset_Cloze_TTS_note_type_styling
+इससे 'Cloze TTS-Input' नोट प्रकार की स्टाइलिंग (CSS) अपने डिफ़ॉल्ट संस्करण पर रीसेट हो जाएगी।
+
+क्या आप जारी रखना चाहते हैं?
+=== q_tooltip_Reset_Cloze_TTS_note_type_styling
+'Cloze TTS-Input' नोट प्रकार की स्टाइलिंग सफलतापूर्वक रीसेट कर दी गई।
+=== q_The_file
+फ़ाइल
+=== q_was_not_found
+नहीं मिली या फ़ाइल की सामग्री सही ढंग से लोड नहीं की जा सकी
+=== q_Config
+कॉन्फ़िगरेशन
+=== q_Config_for
+के लिए कॉन्फ़िगरेशन
+=== q_Advanced
+उन्नत
+=== q_Restore_Defaults
+डिफ़ॉल्ट सेटिंग्स पुनर्स्थापित करें
+=== q_Cancel
+रद्द करें
+=== q_Save
+सहेजें
+=== q_Invalid_Config_Please_fix
+अमान्य कॉन्फ़िगरेशन। कृपया उन्नत कॉन्फ़िगरेशन संपादक में निम्न समस्या ठीक करें।
+=== q_Invalid_Config
+अमान्य कॉन्फ़िगरेशन
+=== q_Quit_Config
+कॉन्फ़िगरेशन से बाहर निकलें
+=== q_Clear
+साफ़ करें
+=== q_txtAuthors
+<p>
+    ऐड-ऑन संशोधन के लेखक: <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
+    ऐड-ऑन संस्करण: 1.17, दिनांक: 2026-11-21<br>
+    <br>
+    मेरे अन्य ऐड-ऑन और डेक यहाँ देखें: <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
+    <br>
+    यह ऐड-ऑन <a href="https://ankiweb.net/shared/info/1990296174" rel="noopener noreferrer">"Enhanced Cloze (for Anki 2.1)"</a> ऐड-ऑन का संशोधित संस्करण है। वहाँ दी गई पूरी जानकारी पढ़ें!<br>
+    <br>
+    मैं उन सभी लेखकों के प्रति आभार व्यक्त करना चाहता हूँ जो ऐड-ऑन और Anki प्रोग्राम बनाते हैं!
+    <hr>
+   यह ऐड-ऑन स्वचालित रूप से नया "Cloze TTS-Input" नोट प्रकार इंस्टॉल करता है।<br>
+जैसा कि नाम से पता चलता है, इसमें TTS वॉइस-ओवर के साथ-साथ सीधे फ़ील्ड में टेक्स्ट दर्ज करके उसकी जाँच करने की सुविधा भी उपलब्ध है। भाषाएँ सीखते समय वॉइस-ओवर उपयोगी हो सकता है, जबकि टेक्स्ट इनपुट से आप किसी शब्द या पद की वर्तनी जाँच सकते हैं (विशेषकर जब वह किसी विदेशी भाषा का हो)।<br>
+जोड़ी गई सुविधाओं को "$q_add_mod$" टैब में कॉन्फ़िगर किया जा सकता है।<br>
+कृपया ध्यान दें कि हॉटकी केवल एक अक्षर की नहीं हो सकती, क्योंकि इससे टेक्स्ट इनपुट में बाधा आएगी!<br>
+अतिरिक्त कॉन्फ़िगरेशन कार्ड के डिज़ाइन में उपलब्ध है, लेकिन इसे अनुकूलित करने के लिए JavaScript और HTML की कम से कम कुछ समझ होना आवश्यक है। यदि आप इस नोट प्रकार की एक कॉपी बनाते हैं, तो सब कुछ इस ऐड-ऑन के बिना भी काम करेगा, लेकिन ऐड-ऑन स्वयं केवल "Cloze TTS-Input" नोट प्रकार को ही प्रबंधित कर सकता है।
+    </p>

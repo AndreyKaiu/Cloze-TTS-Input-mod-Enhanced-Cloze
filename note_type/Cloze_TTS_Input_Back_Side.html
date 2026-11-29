@@ -1,5 +1,6 @@
+<div style="display: none;" id="transparent_answer"><span id="answer"></span></div>
 <div class="back">
-<div class="card-box">
+<div class="card-box" id="cardbox">
 
 {{FrontSide}}
 
@@ -64,6 +65,16 @@
 
 
 </div>
+
+<div class="onlydesk onlyBack"><br><button onclick="this.style.cursor = 'wait'; setTimeout( ()=>{ExportToHTML(); this.style.cursor = 'default';},20);" title="Press Ctrl+Shift+E" style="font-size: 0.8rem;"><span data-trn>Copy all HTML to clipboard</span></button>
+</div>
+<div class="onlyankiweb onlyBack"><br><button onclick="this.style.cursor = 'wait'; setTimeout( ()=>{ExportToHTML(); this.style.cursor = 'default';},20);" title="Press Ctrl+Shift+E" style="font-size: 0.8rem;"><span data-trn>Export to HTML</span></button>     
+<br>
+<p style="text-align: center; font-size: 0.8rem;"><span data-trn>Created using the</span> <a href="https://ankiweb.net/shared/info/1599302255" target="_blank">"Cloze TTS-Input mod Enhanced Cloze"</a> <span data-trn>add-on</span> <a href="https://apps.ankiweb.net/" target="_blank"><span data-trn>for Anki</span>.</a><br><span data-trn>Add-on author: A. Yu. Krutov</span></p>
+</div>
+
+
+
 </div>
 
     
@@ -93,5 +104,4 @@
         }, 0)
     })
 </script>
-
 

@@ -1,4 +1,5 @@
 {
+    "Language": "",
     "scrollToClozeOnToggle": true,
     "animateScroll": true,
     "showHintsForPseudoClozes": true,
@@ -19,5 +20,8 @@
     "aiUserLearningLanguage" : "I'm learning a foreign language (country or language code): %PARLNG%",
     "aiTask1" : "You will be given a text in a foreign language and will need to translate it into my native language. Your answer must be in my native language.",
     "aiTranslated" : "Text to be translated: %PARTXT%",
-    "aiTask2" : "Repeat this text in your answer on a separate line. Give the translation of this text on a separate line below. If the text is short, no more than 3 words, then give an example of usage on another separate line (preferably a simple, non-complex sentence). On the line below, give a translation of the example indicated on the line above. On another line below, describe what rules are in this text; perhaps you can tell us some specific features about this text so that it would be useful for those who are just beginning to learn this foreign language. When you give an answer, you don't need any additional words, like this is a translation, and this is an example, except for the last line where you describe the rules, where you can use different words for clarification."    
+    "aiTask2" : "Repeat this text in your answer on a separate line. Give the translation of this text on a separate line below. If the text is short, no more than 3 words, then give an example of usage on another separate line (preferably a simple, non-complex sentence). On the line below, give a translation of the example indicated on the line above. On another line below, describe what rules are in this text; perhaps you can tell us some specific features about this text so that it would be useful for those who are just beginning to learn this foreign language. When you give an answer, you don't need any additional words, like this is a translation, and this is an example, except for the last line where you describe the rules, where you can use different words for clarification.",
+    "ttsStartFromEnd": false,
+    "showOnceEnable": false,
+    "animateShowClozes": false
 }

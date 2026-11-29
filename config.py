@@ -1,4 +1,5 @@
 from .ankiaddonconfig import ConfigManager, ConfigWindow
+from .localization.lang import q
 
 conf = ConfigManager()
 
@@ -33,107 +34,92 @@ def _on_config_window_open(conf_window: ConfigWindow) -> None:
 
 
 def _general_tab(conf_window: ConfigWindow) -> None:
-    tab = conf_window.add_tab("General")
+    tab = conf_window.add_tab(q("q_General"))
     
     
     tab.space(5)    
-    tab.text("Border Actions", bold=True)
+    tab.text(q("q_Border_Actions"), bold=True)
     tab.hseparator()
-    tab.checkbox("swapLeftAndRightBorderActions", "Swap left and right border actions")
+    tab.checkbox("swapLeftAndRightBorderActions", q("q_swapLeftAndRightBorderActions"))
     
     
     tab.space(5)    
-    tab.text("Cloze Style", bold=True)
+    tab.text(q("q_Cloze_Style"), bold=True)
     tab.hseparator()
-    tab.checkbox("underlineRevealedPseudoClozes", "Underline revealed pseudo clozes")
-    tab.checkbox("underlineRevealedGenuineClozes", "Underline revealed genuine clozes")
+    tab.checkbox("underlineRevealedPseudoClozes", q("q_underlineRevealedPseudoClozes"))
+    tab.checkbox("underlineRevealedGenuineClozes", q("q_underlineRevealedGenuineClozes"))
     
     tab.space(5)    
-    tab.text("Cloze Behavior", bold=True)
+    tab.text(q("q_Cloze_Behavior"), bold=True)
     tab.hseparator()
-    tab.checkbox("showHintsForPseudoClozes", "Show hints for pseudo clozes")
-    tab.checkbox("revealPseudoClozesByDefault", "Reveal pseudo clozes by default")
+    tab.checkbox("showHintsForPseudoClozes", q("q_showHintsForPseudoClozes"))
+    tab.checkbox("revealPseudoClozesByDefault", q("q_revealPseudoClozesByDefault"))
 
     tab.space(5)
-    tab.text("Auto Scroll to relevant cloze", bold=True)
+    tab.text(q("q_Auto_Scroll_to_relevant_cloze"), bold=True)
     tab.hseparator()
-    tab.checkbox("scrollToClozeOnToggle", "Scroll to cloze on toggle")
-    tab.checkbox("animateScroll", "Animate scrolling")
+    tab.checkbox("scrollToClozeOnToggle", q("q_scrollToClozeOnToggle"))
+    tab.checkbox("animateScroll", q("q_animateScroll"))
 
     tab.stretch()
     
-    tabS = conf_window.add_tab("Shortcut")
+    tabS = conf_window.add_tab(q("q_Shortcut"))
     tabS.space(5)    
-    tabS.text("Shorcuts", bold=True)
+    tabS.text(q("q_Shorcuts"), bold=True)
     tabS.hseparator()
     tabS.shortcut_input(
-        "revealNextGenuineClozeShortcut", "Shortcut to reveal next genuine cloze"
+        "revealNextGenuineClozeShortcut", q("q_revealNextGenuineClozeShortcut")
     )
     tabS.shortcut_input(
-        "revealAllGenuineClozesShortcut", "Shortcut to reveal all genuine clozes"
-    )
+        "revealAllGenuineClozesShortcut", q("q_revealAllGenuineClozesShortcut"
+    ))
     tabS.shortcut_input(
-        "revealNextPseudoClozeShortcut", "Shortcut to reveal next pseudo cloze"
-    )
+        "revealNextPseudoClozeShortcut", q("q_revealNextPseudoClozeShortcut"
+    ))
     tabS.shortcut_input(
-        "revealAllPseudoClozesShortcut", "Shortcut to reveal all pseudo clozes"
-    )
+        "revealAllPseudoClozesShortcut", q("q_revealAllPseudoClozesShortcut"
+    ))
     tabS.stretch()
     
     
-    tabMod = conf_window.add_tab("+ mod")
+    tabMod = conf_window.add_tab(q("q_add_mod"))
     
     tabMod.space(5)
     tabMod.text_input(
-        "googleTranslateIntoLanguage", "Two characters of your native language code (en and similar)"
+        "googleTranslateIntoLanguage", q("q_googleTranslateIntoLanguage")
     )
-    tabMod.checkbox("ttsSoundEnable", "Enable voice-over using TTS")
-    tabMod.checkbox("inputEnable", "Allow text input field")
-    tabMod.checkbox("floatingPanelEnable", "Allow floating panel when selecting text")
-    tabMod.checkbox("ttsSoundBefore", "Voice a closed field")
-
-    
+    tabMod.checkbox("ttsSoundEnable", q("q_voice_over_using_tts")) # "Enable voice-over using TTS")
+    tabMod.checkbox("inputEnable", q("q_text_input_field")) # "Allow text input field")
+    tabMod.checkbox("floatingPanelEnable", q("q_floating_panel")) # "Allow floating panel when selecting text")
+    tabMod.checkbox("ttsSoundBefore", q("q_play_when_hidden")) # "Play when hidden []")    
+    tabMod.checkbox("ttsStartFromEnd", q("q_playback_mode")) # "Playback mode: reverse and repeat")
+    tabMod.checkbox("showOnceEnable", q("q_show_once")) # "Show once and do not hide again")
+    tabMod.checkbox("animateShowClozes", q("q_animation_upon_opening")) # "Animation upon opening []")
     
     tabMod.stretch()
 
 
-    tabAI = conf_window.add_tab("+ AI")        
+    tabAI = conf_window.add_tab(q("q_add_AI"))        
     tabAI.space(5)
       
-    tabAI.text("AI query settings (do not remove %% parameters)", bold=True)
+    tabAI.text(q("q_do_not_remove_parameters"), bold=True)
     tabAI.hseparator()
 
-    tabAI.text_input("aiUserLanguage", "User native language", description_Top=True)
-    tabAI.text_input("aiUserLearningLanguage", "User learning language", description_Top=True)
-    tabAI.multiline_text_input("aiTask1", "Description of the task for AI", height=80)
-    tabAI.text_input("aiTranslated", "Text to be translated", description_Top=True)
-    tabAI.multiline_text_input("aiTask2", "Detailed description of the task for AI")
+    tabAI.text_input("aiUserLanguage", q("q_aiUserLanguage"), description_Top=True)
+    tabAI.text_input("aiUserLearningLanguage", q("q_aiUserLearningLanguage"), description_Top=True)
+    tabAI.multiline_text_input("aiTask1", q("q_aiTask1"), height=80)
+    tabAI.text_input("aiTranslated", q("q_aiTranslated"), description_Top=True)
+    tabAI.multiline_text_input("aiTask2", q("q_aiTask2"))
 
     tabAI.stretch()
     
     
-    tabA = conf_window.add_tab("About")
-    txtAuthors = """
-    <p>
-    Author of the addon modification: <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
-    Addon version: 1.16, date: 2026-08-03<br>
-    <br>
-    See my other addons and decks here: <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
-    <br>
-    This addon is a modification of the addon <a href="https://ankiweb.net/shared/info/1990296174" rel="noopener noreferrer">"Enhanced Cloze (for Anki 2.1)"</a>. Read all the information from there!<br>
-    <br>
-    I would like to express my gratitude to all the authors who create add-ons and the Anki program!
-    <hr>
-   This add-on automatically installs the new "Cloze TTS-Input" note type.<br>
-As the name suggests, it offers both TTS voiceover and the ability to enter text for verification directly in the field. Voiceover can be useful when learning languages, and text input allows you to check the spelling of a term (or word, if it's a foreign language).<br>
-Added features can be configured in the "+ mod" tab.<br>
-Please note that hotkeys cannot be just a letter, as this will interfere with text input!<br>
-Additional configuration is available in the map design, but it's customizable by people with at least some understanding of JavaScript and HTML. If you create a copy of this note type, everything will work without this add-on, but the add-on itself can only manage the "Cloze TTS-Input" note type.
-    </p>
-    """
+    tabA = conf_window.add_tab(q("q_About"))
+    txtAuthors = q("q_txtAuthors")
+    # update for new versions and in the file "Cloze_TTS_Input_Front_Side.html"
+    txtAuthors = txtAuthors.replace("1.17", "1.17") 
+    txtAuthors = txtAuthors.replace("2026-11-21", "2026-11-28")
     tabA.text(txtAuthors, bold=False, html=True, multiline=True)
-    
-  
     
     tabA.stretch()
     

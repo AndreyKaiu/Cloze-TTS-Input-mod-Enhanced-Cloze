@@ -1,0 +1,130 @@
+!!! === $ $ ; setting, block separator, variable start and end, comment start marker
+=== q_General
+一般
+=== q_Border_Actions
+境界線の動作
+=== q_swapLeftAndRightBorderActions
+左右の境界線の動作を入れ替える
+=== q_Cloze_Style
+穴埋めスタイル
+=== q_underlineRevealedPseudoClozes
+表示された疑似穴埋めを下線で表示する
+=== q_underlineRevealedGenuineClozes
+表示された通常の穴埋めを下線で表示する
+=== q_Cloze_Behavior
+穴埋めの動作
+=== q_showHintsForPseudoClozes
+疑似穴埋めのヒントを表示する
+=== q_revealPseudoClozesByDefault
+疑似穴埋めをデフォルトで表示する
+=== q_Auto_Scroll_to_relevant_cloze
+該当する穴埋めまで自動スクロール
+=== q_scrollToClozeOnToggle
+切り替え時に穴埋めまでスクロールする
+=== q_animateScroll
+スクロールをアニメーション表示する
+=== q_Shortcut
+ショートカット
+=== q_Shorcuts
+ショートカット
+=== q_revealNextGenuineClozeShortcut
+次の通常の穴埋めを表示するショートカット
+=== q_revealAllGenuineClozesShortcut
+すべての通常の穴埋めを表示するショートカット
+=== q_revealNextPseudoClozeShortcut
+次の疑似穴埋めを表示するショートカット
+=== q_revealAllPseudoClozesShortcut
+すべての疑似穴埋めを表示するショートカット
+=== q_add_mod
++ mod
+=== q_googleTranslateIntoLanguage
+母語の言語コードの最初の2文字（en など）
+=== q_voice_over_using_tts
+TTSによる音声読み上げを有効にする
+=== q_text_input_field
+テキスト入力欄を有効にする
+=== q_floating_panel
+テキスト選択時にフローティングパネルを有効にする
+=== q_play_when_hidden
+非表示時に再生 []
+=== q_playback_mode
+再生モード：逆再生と繰り返し
+=== q_show_once
+一度だけ表示し、その後は再び非表示にしない
+=== q_animation_upon_opening
+表示時のアニメーション []
+=== q_add_AI
++ AI
+=== q_do_not_remove_parameters
+AIクエリ設定（%%パラメータを削除しないでください）
+=== q_aiUserLanguage
+ユーザーの母語
+=== q_aiUserLearningLanguage
+ユーザーが学習中の言語
+=== q_aiTask1
+AIへのタスクの説明
+=== q_aiTranslated
+翻訳するテキスト
+=== q_aiTask2
+AIへのタスクの詳細な説明
+=== q_About
+このアドオンについて
+=== q_Reset_Cloze_TTS_note_type
+'Cloze TTS-Input'ノートタイプをリセット
+=== q_askUser_Reset_Cloze_TTS_note_type
+'Cloze TTS-Input'ノートタイプをデフォルトの状態にリセットします。
+
+注意：この操作を行うと、次回Ankiを同期する際にAnkiWebとの完全同期が必要になります。
+
+続行しますか？
+=== q_tooltip_Reset_Cloze_TTS_note_type
+'Cloze TTS-Input'ノートタイプが正常にリセットされました。
+=== q_Reset_Cloze_TTS_note_type_styling
+'Cloze TTS-Input'ノートタイプのスタイル（CSS）をリセット
+=== q_askUser_Reset_Cloze_TTS_note_type_styling
+'Cloze TTS-Input'ノートタイプのスタイル（CSS）をデフォルトの状態にリセットします。
+
+続行しますか？
+=== q_tooltip_Reset_Cloze_TTS_note_type_styling
+'Cloze TTS-Input'ノートタイプのスタイルが正常にリセットされました。
+=== q_The_file
+ファイル
+=== q_was_not_found
+が見つからなかったか、ファイルの内容を正しく読み込めませんでした
+=== q_Config
+設定
+=== q_Config_for
+設定対象：
+=== q_Advanced
+詳細設定
+=== q_Restore_Defaults
+デフォルトに戻す
+=== q_Cancel
+キャンセル
+=== q_Save
+保存
+=== q_Invalid_Config_Please_fix
+設定が無効です。詳細設定エディターで次の問題を修正してください。
+=== q_Invalid_Config
+無効な設定
+=== q_Quit_Config
+設定を終了
+=== q_Clear
+クリア
+=== q_txtAuthors
+<p>
+    アドオンの改変者： <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
+    アドオンのバージョン：1.17、日付：2026-11-21<br>
+    <br>
+    その他のアドオンやデッキはこちらをご覧ください： <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
+    <br>
+    このアドオンは、<a href="https://ankiweb.net/shared/info/1990296174" rel="noopener noreferrer">"Enhanced Cloze (for Anki 2.1)"</a> アドオンを改変したものです。そちらに記載されている情報もすべてご確認ください！<br>
+    <br>
+    アドオンやAnkiプログラムを開発してくださっているすべての作者の皆様に感謝いたします！
+    <hr>
+   このアドオンは、新しい「Cloze TTS-Input」ノートタイプを自動的にインストールします。<br>
+名前のとおり、TTSによる音声読み上げ機能と、フィールド内に直接テキストを入力して確認できる機能の両方を備えています。音声読み上げは言語学習に役立ち、テキスト入力機能では用語（外国語の場合は単語）のスペルを確認できます。<br>
+追加された機能は「$q_add_mod$」タブで設定できます。<br>
+ホットキーには単独の文字を割り当てないでください。テキスト入力と競合するためです！<br>
+追加の設定はカードのデザイン内でも変更できますが、カスタマイズにはJavaScriptとHTMLの基本的な知識が必要です。このノートタイプを複製すれば、アドオンがなくてもすべての機能が動作します。ただし、アドオン自体が管理できるのは「Cloze TTS-Input」ノートタイプのみです。
+    </p>

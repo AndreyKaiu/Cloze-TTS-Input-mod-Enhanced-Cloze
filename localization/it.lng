@@ -1,0 +1,130 @@
+!!! === $ $ ; setting, block separator, variable start and end, comment start marker
+=== q_General
+Generale
+=== q_Border_Actions
+Azioni dei bordi
+=== q_swapLeftAndRightBorderActions
+Inverti le azioni del bordo sinistro e destro
+=== q_Cloze_Style
+Stile dei cloze
+=== q_underlineRevealedPseudoClozes
+Sottolinea i pseudo-cloze rivelati
+=== q_underlineRevealedGenuineClozes
+Sottolinea i cloze autentici rivelati
+=== q_Cloze_Behavior
+Comportamento dei cloze
+=== q_showHintsForPseudoClozes
+Mostra i suggerimenti per i pseudo-cloze
+=== q_revealPseudoClozesByDefault
+Mostra i pseudo-cloze per impostazione predefinita
+=== q_Auto_Scroll_to_relevant_cloze
+Scorrimento automatico fino al cloze pertinente
+=== q_scrollToClozeOnToggle
+Scorri fino al cloze quando viene attivato o disattivato
+=== q_animateScroll
+Anima lo scorrimento
+=== q_Shortcut
+Scorciatoia
+=== q_Shorcuts
+Scorciatoie
+=== q_revealNextGenuineClozeShortcut
+Scorciatoia per rivelare il prossimo cloze autentico
+=== q_revealAllGenuineClozesShortcut
+Scorciatoia per rivelare tutti i cloze autentici
+=== q_revealNextPseudoClozeShortcut
+Scorciatoia per rivelare il prossimo pseudo-cloze
+=== q_revealAllPseudoClozesShortcut
+Scorciatoia per rivelare tutti i pseudo-cloze
+=== q_add_mod
++ mod
+=== q_googleTranslateIntoLanguage
+Due caratteri del codice della tua lingua madre (en e simili)
+=== q_voice_over_using_tts
+Abilita la lettura vocale tramite TTS
+=== q_text_input_field
+Consenti il campo di inserimento del testo
+=== q_floating_panel
+Consenti il pannello mobile quando si seleziona il testo
+=== q_play_when_hidden
+Riproduci quando nascosto []
+=== q_playback_mode
+Modalità di riproduzione: inversa e ripetizione
+=== q_show_once
+Mostra una volta e non nascondere più
+=== q_animation_upon_opening
+Animazione all'apertura []
+=== q_add_AI
++ AI
+=== q_do_not_remove_parameters
+Impostazioni della richiesta AI (non rimuovere i parametri %%)
+=== q_aiUserLanguage
+Lingua madre dell'utente
+=== q_aiUserLearningLanguage
+Lingua che l'utente sta imparando
+=== q_aiTask1
+Descrizione dell'attività per l'AI
+=== q_aiTranslated
+Testo da tradurre
+=== q_aiTask2
+Descrizione dettagliata dell'attività per l'AI
+=== q_About
+Informazioni
+=== q_Reset_Cloze_TTS_note_type
+Ripristina il tipo di nota 'Cloze TTS-Input'
+=== q_askUser_Reset_Cloze_TTS_note_type
+Questa operazione ripristinerà il tipo di nota 'Cloze TTS-Input' alla versione predefinita.
+
+Nota: dopo questa operazione, alla prossima sincronizzazione di Anki sarà necessaria una sincronizzazione completa con AnkiWeb.
+
+Continuare?
+=== q_tooltip_Reset_Cloze_TTS_note_type
+Il tipo di nota 'Cloze TTS-Input' è stato ripristinato correttamente.
+=== q_Reset_Cloze_TTS_note_type_styling
+Ripristina lo stile (css) del tipo di nota 'Cloze TTS-Input'
+=== q_askUser_Reset_Cloze_TTS_note_type_styling
+Questa operazione ripristinerà lo stile (css) del tipo di nota 'Cloze TTS-Input' alla versione predefinita.
+
+Continuare?
+=== q_tooltip_Reset_Cloze_TTS_note_type_styling
+Lo stile del tipo di nota 'Cloze TTS-Input' è stato ripristinato correttamente.
+=== q_The_file
+Il file
+=== q_was_not_found
+non è stato trovato oppure il suo contenuto non è stato caricato correttamente
+=== q_Config
+Configurazione
+=== q_Config_for
+Configurazione per
+=== q_Advanced
+Avanzate
+=== q_Restore_Defaults
+Ripristina valori predefiniti
+=== q_Cancel
+Annulla
+=== q_Save
+Salva
+=== q_Invalid_Config_Please_fix
+Configurazione non valida. Correggi il seguente problema nell'editor di configurazione avanzata.
+=== q_Invalid_Config
+Configurazione non valida
+=== q_Quit_Config
+Esci dalla configurazione
+=== q_Clear
+Cancella
+=== q_txtAuthors
+<p>
+    Autore della modifica dell'add-on: <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
+    Versione dell'add-on: 1.17, data: 2026-11-21<br>
+    <br>
+    Puoi trovare qui gli altri miei add-on e mazzi di carte: <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
+    <br>
+    Questo add-on è una modifica dell'add-on <a href="https://ankiweb.net/shared/info/1990296174" rel="noopener noreferrer">"Enhanced Cloze (for Anki 2.1)"</a>. Leggi tutte le informazioni disponibili lì!<br>
+    <br>
+    Desidero esprimere la mia gratitudine a tutti gli autori che creano add-on e al programma Anki!
+    <hr>
+   Questo add-on installa automaticamente il nuovo tipo di nota "Cloze TTS-Input".<br>
+Come suggerisce il nome, offre sia la lettura vocale tramite TTS sia la possibilità di inserire testo direttamente nel campo per verificarlo. La lettura vocale può essere utile per l'apprendimento delle lingue, mentre l'inserimento del testo consente di verificare l'ortografia di un termine (o di una parola, se si tratta di una lingua straniera).<br>
+Le funzionalità aggiuntive possono essere configurate nella scheda "$q_add_mod$".<br>
+Attenzione: le scorciatoie da tastiera non possono consistere in una sola lettera, perché ciò interferirebbe con l'inserimento del testo!<br>
+Sono disponibili ulteriori opzioni di configurazione nella progettazione della scheda, ma la personalizzazione richiede almeno una certa conoscenza di JavaScript e HTML. Se crei una copia di questo tipo di nota, tutto continuerà a funzionare anche senza questo add-on, ma l'add-on stesso può gestire esclusivamente il tipo di nota "Cloze TTS-Input".
+    </p>

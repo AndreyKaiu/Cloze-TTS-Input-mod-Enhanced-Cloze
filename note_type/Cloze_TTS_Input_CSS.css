@@ -1,15 +1,35 @@
-html {
-    scrollbar-width: thin;
-    scrollbar-gutter: stable; /* We reserve space for the scroll */        
-}
-
-.card {
+:root {
     --bg-card: #bfbfbf; 
     --bg-card-box: #effff9; /* #f5f5f5; */
     --bg-card-content: white;
     --bg-controls: #9d9d9d; 
     --color-font: black;
-    --card-box-max-width: 640px; /* maximum card width */
+    --card-box-max-width: 640px; /* maximum card width If you find it easy to read long lines, set it to "800px" */    
+    --timeBeforeAnimateImg: 0.4s;
+    --timeAnimateImg: 0.8s; 
+    
+    --rectyellow: rgba(255, 235, 162, 1); /* color of the main rectangles */
+    --rectyellowtransparent: rgba(255, 235, 162, 0); /* as above, but 0 at the end */
+    --rectblue: rgba(1, 78, 140, 1); /* color of additional rectangles */        
+    --line-color: #aa007f; /* The color of the line and border rect */    
+    --transparency-answer: rgba(255, 235, 162, 0.95); /* Set the transparency when displaying the answer */    
+}
+
+.nightMode.card {  /* colors for dark theme */   
+    --bg-card: #161616; 
+    --bg-card-box: #0f0f0f;
+    --bg-card-content: black;
+    --bg-controls: #0f0f0f;
+    --color-font: white;    
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-gutter: stable; /* We reserve space for the scroll */            
+}
+
+
+.card {    
     font-family: arial;
     font-size: 20px;
     letter-spacing: 0.5px;
@@ -21,13 +41,7 @@ html {
     margin: 0px !important;
     margin-top: 10px !important;
 }
-.nightMode.card {  /* colors for dark theme */   
-    --bg-card: #161616; 
-    --bg-card-box: #0f0f0f;
-    --bg-card-content: black;
-    --bg-controls: #0f0f0f;
-    --color-font: white;       
-}
+
 
 .card-box:not(.card-box .card-box) {
     position: relative;
@@ -35,7 +49,7 @@ html {
     border-bottom: 0px;
     border-radius: 10px;
     box-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.5), 0px 3px 6px 4px rgba(0, 0, 0, 0.25);
-    padding: 5px 0px 5px 0px;
+    padding: 5px 3px 5px 3px;
     background: var(--bg-card-box);    
     background-size: 150%;        
     max-width: var(--card-box-max-width);
@@ -86,6 +100,7 @@ html {
     letter-spacing: 0.3px;
     text-transform: uppercase;
     pointer-events: none;
+    user-select: none;
 }
 
 .back .card-box:not(.card-box .card-box)::before {
@@ -100,6 +115,7 @@ html {
     letter-spacing: 0.3px;
     text-transform: uppercase;
     pointer-events: none;
+    user-select: none;
 }
 
 
@@ -108,7 +124,8 @@ html {
 
 .card-content { 
     line-height: 1.5;
-    text-align: justify;    
+    /* text-align: justify; */    
+    text-align: left;
     margin: 10px 7px;    
     padding: 3px;
     border-width: 1.5px;
@@ -148,16 +165,26 @@ html {
     /* padding-right: 5px; */
     /* border-left: 4px solid transparent; */
     display: inline-block;
-    text-align: justify;
+    /* text-align: justify; */
+    text-align: left;
     max-width: 98%;
     margin-left: 5px;
     margin-right: 5px;
 }
 
+@keyframes fadeIn {
+    from { opacity: 0.04; }
+    to   { opacity: 1; }
+}
+
 #main-section.content {
     margin-left: 0px;
     margin-right: 0px;
+    /* opacity: 0.1;
+    animation: fadeIn 1s ease 0.7s forwards; */
 }
+
+
 
 #all-section {
     padding-left: 10px;
@@ -244,7 +271,7 @@ html {
     font-weight: bold;
     letter-spacing: 0.7px;
     background-color: #ffff7f;  
-    /* border-bottom: 2px solid #ff5c82; */
+    /* border-bottom: 2px solid #ff5c82; */ 
 }
 .nightMode .genuine-cloze {
     color:  #ffff7f;
@@ -278,13 +305,50 @@ html {
     /* border-bottom: 0px solid #4285f4; */   
     letter-spacing: 0.7px;
 }
+
+
+.genuine-cloze img {
+    max-width: 100% !important;
+    height: auto;
+}
+
 .genuine-cloze[show-state="answer"] {
     /* border-bottom: 1.5px solid #ff5c82; */    
-    letter-spacing: 0.7px;
+    letter-spacing: 0.7px;    
 }
 .pseudo-cloze[show-state="answer"] {
     /* border-bottom: 1.5px solid #4285f4;  */  
-    letter-spacing: 0.7px;
+    letter-spacing: 0.7px;     
+}
+
+
+
+.animateShowClozes.shortText.genuine-cloze[show-state="answer"] {    
+    --timeBeforeAnimateImg: 0.4s; 
+}
+.animateShowClozes.shortText.pseudo-cloze[show-state="answer"] {
+    --timeBeforeAnimateImg: 0.4s;
+}
+
+
+.animateShowClozes.genuine-cloze[show-state="answer"] img {
+    clip-path: inset(0 100% 0 0);
+    animation: revealImage var(--timeAnimateImg) linear var(--timeBeforeAnimateImg) forwards;
+}
+
+.animateShowClozes.pseudo-cloze[show-state="answer"] img {
+    clip-path: inset(0 100% 0 0);
+    animation: revealImage var(--timeAnimateImg) linear var(--timeBeforeAnimateImg) forwards;
+}
+
+
+@keyframes revealImage {
+    from {
+        clip-path: inset(0 100% 100% 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
 }
 
 
@@ -410,6 +474,15 @@ tt {
     background-color: #fdf3d6;
 }
 
+.nightMode code,
+.nightMode kbd,
+.nightMode var,
+.nightMode samp,
+.nightMode tt {
+    background-color: #222222;
+}
+
+
 .disable-select {
     -webkit-touch-callout: none;
     user-select: none;
@@ -442,11 +515,22 @@ tt {
     z-index: 1000;
 }
 
-
-#qa_box .controls { /* for https://ankiuser.net */
-    /* bottom: 80px;  */   
-    bottom: 15%;
+/* for https://ankiuser.net */
+#qa_box .controls {
+    bottom: 90px;
+    /* bottom: 15%; */
 }
+@media (max-width: 770px) {
+    #qa_box .controls {
+        bottom: 80px;
+    }
+}
+@media (max-width: 580px) {
+    #qa_box .controls {
+        bottom: 70px;
+    }
+}
+
 
 
 .controls-row {
@@ -508,7 +592,7 @@ tt {
 .floating-toolbar {
     display: none; /* Hidden by default */
     position: fixed;
-    z-index: 9999;
+    z-index: 110000; /* 9999; */
     background: #FFFFFF;
     border: 1px solid #ddd;
     font-size: 16px !important;
@@ -603,30 +687,42 @@ tt {
 
 
 
-.control-btn:hover {
+/* .control-btn:hover {
     background: #eeeeee;
     border: 1px solid #ccc;
 }
 .nightMode .control-btn:hover {
     background: #111111;
     border: 1px solid #ccc;
+} */
+
+.control-btn.switch {
+    border-color: #000094;  
+    color: #666666 !important; 
+}
+
+.control-btn.switch:not(.active) {
+    filter: grayscale(100%);
 }
 
 .control-btn.active {
-    border-color: #4CAF50;
+    border-color: #860002;
     background: #e8f5e9;
     font-weight: bold;
+    color: #860002 !important;
 }
 .nightMode .control-btn.active {
     background: #050505;
 }
 
-.control-btn.active:hover {
+
+
+/* .control-btn.active:hover {
     background: #c8e6c9;
 }
 .nightMode .control-btn.active:hover {
     background: #050505;
-}
+} */
 
 
 .control-select {
@@ -747,7 +843,17 @@ tt {
 }
 
 .visibleIMP {
-    display: inline-block;
+    /* display: inline-block; */
+    display: inline;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.visibleIMP:empty::before {
+    content: "...";
+    color: #666;
+    opacity: 0.3;
+    pointer-events: none;
 }
 
 .hiddenIMP {
@@ -790,7 +896,8 @@ span .suggested {
 .custom-select {
     position: relative;
     display: inline-block;
-    min-width: 70px;
+    min-width: 45px;
+    width: auto;
     user-select: none;
 }
 
@@ -805,7 +912,7 @@ span .suggested {
     /* min-height: 28px;
     line-height: 28px; */
     font-size: 15px;   
-    width: 50px;  
+    width: 35px;  
 }
 .nightMode .custom-select-display {
     background: black;
@@ -814,11 +921,11 @@ span .suggested {
 .custom-select-display::after {
     content: '▼';
     position: absolute;
-    right: 3px;
+    right: 0px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 10px;
-    color: #666;
+    color: #bbb;
 }
 
 .custom-select-options {
@@ -846,9 +953,9 @@ span .suggested {
 } 
 
 .custom-option {
-    padding: 3px 10px;
+    padding: 3px 3px;
     cursor: pointer;
-    font-size: 14px;    
+    font-size: 12px;    
 }
 
 .custom-option:hover {
@@ -875,11 +982,12 @@ span .suggested {
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
-    font-size: 8px;
+    font-size: 9px;
     color: #aaaaaabb;
     font-weight: 300;
     letter-spacing: 0.3px;    
-    pointer-events: none;    
+    //pointer-events: none;
+    user-select: none;
 }
 
 #CardTime1, #CardTime3 {
@@ -889,7 +997,401 @@ span .suggested {
     display: inline-block;
 }
 
+img {
+    max-width: 100%; /* !important; */
+    max-height: 95vh;
+}
 
 .pseudo-cloze img, .genuine-cloze img {
-    max-width: 100% !important;
+    max-width: 100%;  /* !important; */
+}
+
+.sio-image {
+    max-width: 100% !important;    
+}
+
+#cardbox {
+    bottom: 10px;
+    top: 0px;
+}
+#cardbox.ankiweb {    
+    bottom: 95px;    
+}
+#cardbox.iosv2 {
+    bottom: 10px;
+}
+
+.plaintext {
+    color: var(--color-font) !important;  
+    background-color: var(--bg-card-content) !important; 
+}
+
+.plaintext.security, .plaintext.security span {
+    /* -webkit-text-security: disc; */    
+    /* color: color-mix(in srgb, var(--bg-card-content), transparent 5%) !important;*/
+    color: #cccccc !important;
+    background-color: #cccccc !important;
+    user-select: none;
+    cursor: pointer;
+    word-wrap: break-word !important;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.plaintext.security img, .plaintext.security div {
+    display: none !important; 
+ }
+
+
+
+button.prolonged .dots {
+    position: relative; 
+}
+
+button.prolonged .dots::after {
+    content: '•••';
+    position: absolute;
+    right: -5px;  
+    top: 12px;
+    color: #bbb;
+    font-size: 8px !important;
+}
+
+.goal.prolonged.switch:not(.active) {
+    cursor: pointer;
+    opacity: 0.15;
+    filter: grayscale(100%);
+}
+.goal.prolonged.switch.active {
+    cursor: pointer;
+    opacity: 1;
+}
+
+.flagEl sub {
+    font-size: 10px;
+    line-height: 0.8;
+}
+
+
+.flag-picker {
+    position: relative;
+    display: inline-block;    
+    /* position: absolute; */
+    /* top: -5px;
+    right: 5px; */
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#flagEl2 {
+    cursor: pointer;
+}
+
+.flag-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: auto;
+    right: 0px;
+    z-index: 9999;
+
+    min-width: 110px;
+    padding: 4px;
+    background: var(--bg-card-content, white);
+    color: var(--color-font, black);
+    border: 1px solid #888;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px #0004;
+}
+
+.flag-menu.show {
+    display: block;
+}
+
+.flag-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.flag-option:hover {
+    background: #8883;
+}
+
+.nightMode select {
+    color: var(--color-font) !important;
+    background-color: var(--bg-card-content) !important;     
+}
+
+#CardSetStatusDate {    
+    position: absolute;
+    left: auto;
+    right: 5px;  
+    top: 2px;
+    font-size: 9px;
+    color: #aaaaaabb;
+    font-weight: 300;
+    letter-spacing: 0.3px;    
+    //pointer-events: none; 
+    user-select: none;
+}
+
+.back #CardSetStatusDate {    
+    position: absolute;
+    right: auto;
+    left: 5px;  
+    top: 2px;
+    font-size: 9px;
+    color: #aaaaaabb;
+    font-weight: 300;
+    letter-spacing: 0.3px;    
+    //pointer-events: none; 
+    user-select: none;
+} 
+
+.groupBtn {   
+    border-width: 1.5px;
+    border-style: none;
+    border-bottom-style: solid;     
+}
+
+.groupBtn:not(.show) *:not(.mainingroup) {
+    display: none;
+}
+
+.mainingroup {
+    border-width: 2px;
+}
+
+.control-btn.mainingroup:hover  {
+    border-width: 2px;
+}
+    
+.lngdetails {
+    text-align: center;
+}
+
+.lngdiv {
+    text-align: left;
+    font-size: 16px;
+}
+.lngdiv h2 {
+    text-align: center;    
+}
+
+
+
+
+.sio-image-container {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+    max-height: none !important;
+    max-width: none !important;       
+    display: inline-block;    
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;     
+    line-height: 0;        
+    border-width: 1px;
+    border-color: gray;
+    border-style: solid;
+    margin: 0;
+    padding: 0; 
+    z-index: 3;   
+}
+
+.sio-rect {
+  position: absolute;
+  background-color: var(--rectyellow);
+  border: 2px solid var(--line-color); /* The color of the line and border rect */
+  cursor: crosshair;
+  box-sizing: border-box;
+  margin: 0px;
+  padding: 0px;
+  transform-origin: 0 0; /* The point of rotation */
+  z-index: 10;    
+  color: black;
+  display: flex;
+  justify-content: center;      
+  align-items: center;          
+  text-align: center;           
+  white-space: normal;          
+  word-break: break-word;         
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  line-height: 1;        
+  user-select: none;          
+  -webkit-touch-callout: none;
+  -webkit-user-select: none; 
+  opacity: 1.0;
+}  
+
+.sio-rect[sound]:not(.line)::after {
+  content: '♪';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  font-size: 12px;
+  color: #a00;
+  cursor: pointer;
+  user-select: none;
+  z-index: 2000;
+}
+
+
+
+
+.sio-rect.selected:not(.line):not(.hiding) {
+  z-index: 110;
+}
+
+.sio-rect.attention {
+    border: 2px solid #ca0101;
+    color: #ca0101 !important;
+}
+.sio-rect.transparent {
+  background-color: var(--rectyellowtransparent) !important;
+  color: var(--rectyellowtransparent) !important;
+}
+
+.sio-rect.transparent:not(.selected):not(.attention):not(.line)[hard="-1"] {
+    z-index: 9;
+    background-color: var(--rectyellowtransparent) !important;
+    color: var(--rectyellowtransparent) !important;
+    border-color: rgb(32 119 0);
+}
+.sio-rect:not(.selected):not(.attention):not(.line)[hard="-1"] {
+    z-index: 9;
+    color: #565656 !important;
+    border-color: rgb(32 119 0);
+}
+
+.sio-rect.transparent:not(.selected):not(.attention):not(.line)[hard="1"], .sio-rect.transparent:not(.selected):not(.attention):not(.line)[hard="+1"] {
+    z-index: 11;
+    background-color: var(--rectyellowtransparent) !important;
+    color: var(--rectyellowtransparent) !important;
+    border-color: rgb(0 13 255) !important;
+}
+.sio-rect:not(.selected):not(.attention):not(.line)[hard="1"], .sio-rect:not(.selected):not(.attention):not(.line)[hard="+1"] {
+    z-index: 11;
+    color: rgb(0 13 255) !important;
+    border-color: rgb(0 13 255) !important;
+}
+
+
+.sio-rect.round {
+    border-radius: 50%;
+}
+.sio-rect.hiding {
+    background-color: var(--rectblue);
+    border: 2px solid blue;
+    user-select: none;          
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    z-index: 5;
+}
+
+
+
+.sio-rect.line {
+  position: absolute;
+  background-color: var(--line-color); /* The color of the line and border rect */
+  transform-origin: 0 0; /* The point of rotation */
+  pointer-events: none; /* Click passes through the line */
+  border-width: 0px;    
+  z-index: 200;
+}
+
+.sio-rect.line {
+    height: 2px !important;
+    border: 0px;
+}
+
+.sio-rect.line::before {
+    content: "";
+    position: absolute;
+    right: 0; 
+    top: 50%;
+    transform: translate(50%, -50%);
+    width: 4px;
+    height: 4px;
+    background-color: var(--line-color);
+    border-radius: 50%;
+}
+
+.sio-rect.line::after {
+    content: "";
+    position: absolute;
+    left: 0; /* beginning of the line */
+    /* right: 0;  end of the line */
+    top: 50%;
+    transform: translate(-50%, -50%); /* 50%, -50% end of the line */
+    width: 0;
+    height: 0;        
+}
+
+.sio-rect.line::after {    
+    border-right: 6px solid red; /* The color of the line and border rect */    
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;        
+}
+
+#image-preview-overlay {    
+    box-sizing: border-box;
+}
+
+
+#image-preview-overlay > div:first-of-type {
+    /* imgContainer */
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto; 
+    width: auto;
+    height: auto;
+}
+
+
+#image-preview-overlay .sio-image-container {    
+    display: inline-block;
+    line-height: 0;
+}
+
+#image-preview-overlay .sio-rect-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10010;
+}
+
+
+#image-preview-overlay .sio-rect-container .sio-rect {
+    pointer-events: auto;
+}
+
+
+#image-preview-overlay .sio-rect-container.no-sio-rect {
+    display: none;
+}
+
+
+#image-preview-overlay .sio-image-container > img {
+    display: block;
+    max-width: 1920px;
+    max-height: none;
+    width: auto;
+    height: auto;
+}
+
+@media (max-width: 600px) {
+#goal_select {
+    max-width: 100px !important;
+}
 }

@@ -1,0 +1,130 @@
+!!! === $ $ ; setting, block separator, variable start and end, comment start marker
+=== q_General
+일반
+=== q_Border_Actions
+테두리 동작
+=== q_swapLeftAndRightBorderActions
+왼쪽 및 오른쪽 테두리 동작 바꾸기
+=== q_Cloze_Style
+클로즈 스타일
+=== q_underlineRevealedPseudoClozes
+표시된 의사 클로즈에 밑줄 표시
+=== q_underlineRevealedGenuineClozes
+표시된 실제 클로즈에 밑줄 표시
+=== q_Cloze_Behavior
+클로즈 동작
+=== q_showHintsForPseudoClozes
+의사 클로즈에 힌트 표시
+=== q_revealPseudoClozesByDefault
+기본적으로 의사 클로즈 표시
+=== q_Auto_Scroll_to_relevant_cloze
+관련 클로즈로 자동 스크롤
+=== q_scrollToClozeOnToggle
+전환 시 클로즈로 스크롤
+=== q_animateScroll
+스크롤 애니메이션
+=== q_Shortcut
+단축키
+=== q_Shorcuts
+단축키
+=== q_revealNextGenuineClozeShortcut
+다음 실제 클로즈 표시 단축키
+=== q_revealAllGenuineClozesShortcut
+모든 실제 클로즈 표시 단축키
+=== q_revealNextPseudoClozeShortcut
+다음 의사 클로즈 표시 단축키
+=== q_revealAllPseudoClozesShortcut
+모든 의사 클로즈 표시 단축키
+=== q_add_mod
++ 모드
+=== q_googleTranslateIntoLanguage
+모국어 언어 코드의 두 문자 (en 등)
+=== q_voice_over_using_tts
+TTS 음성 읽기 활성화
+=== q_text_input_field
+텍스트 입력 필드 허용
+=== q_floating_panel
+텍스트 선택 시 플로팅 패널 허용
+=== q_play_when_hidden
+숨겨져 있을 때 재생 []
+=== q_playback_mode
+재생 모드: 역방향 및 반복
+=== q_show_once
+한 번 표시하고 다시 숨기지 않기
+=== q_animation_upon_opening
+열 때 애니메이션 []
+=== q_add_AI
++ AI
+=== q_do_not_remove_parameters
+AI 쿼리 설정 (%% 매개변수를 제거하지 마세요)
+=== q_aiUserLanguage
+사용자의 모국어
+=== q_aiUserLearningLanguage
+사용자가 학습 중인 언어
+=== q_aiTask1
+AI 작업 설명
+=== q_aiTranslated
+번역할 텍스트
+=== q_aiTask2
+AI 작업에 대한 자세한 설명
+=== q_About
+정보
+=== q_Reset_Cloze_TTS_note_type
+'Cloze TTS-Input' 노트 유형 초기화
+=== q_askUser_Reset_Cloze_TTS_note_type
+'Cloze TTS-Input' 노트 유형을 기본 버전으로 초기화합니다.
+
+참고: 이 작업을 수행하면 다음에 Anki를 동기화할 때 AnkiWeb과 전체 동기화가 필요합니다.
+
+계속하시겠습니까?
+=== q_tooltip_Reset_Cloze_TTS_note_type
+'Cloze TTS-Input' 노트 유형이 성공적으로 초기화되었습니다.
+=== q_Reset_Cloze_TTS_note_type_styling
+'Cloze TTS-Input' 노트 유형 스타일링 (css) 초기화
+=== q_askUser_Reset_Cloze_TTS_note_type_styling
+'Cloze TTS-Input' 노트 유형의 스타일링 (css)을 기본 버전으로 초기화합니다.
+
+계속하시겠습니까?
+=== q_tooltip_Reset_Cloze_TTS_note_type_styling
+'Cloze TTS-Input' 노트 유형 스타일링이 성공적으로 초기화되었습니다.
+=== q_The_file
+파일
+=== q_was_not_found
+을(를) 찾을 수 없거나 파일 내용을 올바르게 불러오지 못했습니다
+=== q_Config
+설정
+=== q_Config_for
+설정 대상
+=== q_Advanced
+고급
+=== q_Restore_Defaults
+기본값 복원
+=== q_Cancel
+취소
+=== q_Save
+저장
+=== q_Invalid_Config_Please_fix
+잘못된 설정입니다. 고급 설정 편집기에서 다음 문제를 수정하세요.
+=== q_Invalid_Config
+잘못된 설정
+=== q_Quit_Config
+설정 종료
+=== q_Clear
+지우기
+=== q_txtAuthors
+<p>
+    애드온 수정 제작자: <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
+    애드온 버전: 1.17, 날짜: 2026-11-21<br>
+    <br>
+    다른 애드온과 덱은 여기에서 확인하세요: <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
+    <br>
+    이 애드온은 <a href="https://ankiweb.net/shared/info/1990296174" rel="noopener noreferrer">"Enhanced Cloze (for Anki 2.1)"</a> 애드온을 수정한 버전입니다. 해당 페이지의 모든 정보를 읽어 보세요!<br>
+    <br>
+    애드온과 Anki 프로그램을 제작해 주시는 모든 개발자분께 감사의 말씀을 전합니다!
+    <hr>
+   이 애드온은 새로운 "Cloze TTS-Input" 노트 유형을 자동으로 설치합니다.<br>
+이름에서 알 수 있듯이 TTS 음성 읽기 기능과 필드에 직접 텍스트를 입력하여 확인할 수 있는 기능을 모두 제공합니다. 음성 읽기는 언어 학습에 유용하며, 텍스트 입력을 통해 용어의 철자(외국어인 경우 단어의 철자)를 확인할 수 있습니다.<br>
+추가된 기능은 "$q_add_mod$" 탭에서 설정할 수 있습니다.<br>
+단축키는 단순히 하나의 문자로 지정할 수 없습니다. 그렇게 하면 텍스트 입력을 방해하기 때문입니다!<br>
+카드 디자인에서 추가 설정을 할 수 있지만, JavaScript와 HTML에 대한 기본적인 이해가 있는 사용자만 수정할 수 있습니다. 이 노트 유형을 복사하면 애드온 없이도 모든 기능이 작동하지만, 애드온 자체는 "Cloze TTS-Input" 노트 유형만 관리할 수 있습니다.
+    </p>

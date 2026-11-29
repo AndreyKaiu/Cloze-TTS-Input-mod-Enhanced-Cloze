@@ -1,0 +1,130 @@
+!!! === $ $ ; setting, block separator, variable start and end, comment start marker
+=== q_General
+Общие
+=== q_Border_Actions
+Действия при нажатии на границы
+=== q_swapLeftAndRightBorderActions
+Поменять местами действия для левой и правой границ
+=== q_Cloze_Style
+Стиль пропусков
+=== q_underlineRevealedPseudoClozes
+Подчёркивать открытые псевдопропуски
+=== q_underlineRevealedGenuineClozes
+Подчёркивать открытые настоящие пропуски
+=== q_Cloze_Behavior
+Поведение пропусков
+=== q_showHintsForPseudoClozes
+Показывать подсказки для псевдопропусков
+=== q_revealPseudoClozesByDefault
+Открывать псевдопропуски по умолчанию
+=== q_Auto_Scroll_to_relevant_cloze
+Автоматическая прокрутка к соответствующему пропуску
+=== q_scrollToClozeOnToggle
+Прокручивать к пропуску при его открытии или скрытии
+=== q_animateScroll
+Анимировать прокрутку
+=== q_Shortcut
+Сочетание клавиш
+=== q_Shorcuts
+Сочетания клавиш
+=== q_revealNextGenuineClozeShortcut
+Сочетание клавиш для открытия следующего настоящего пропуска
+=== q_revealAllGenuineClozesShortcut
+Сочетание клавиш для открытия всех настоящих пропусков
+=== q_revealNextPseudoClozeShortcut
+Сочетание клавиш для открытия следующего псевдопропуска
+=== q_revealAllPseudoClozesShortcut
+Сочетание клавиш для открытия всех псевдопропусков
+=== q_add_mod
++ модификация
+=== q_googleTranslateIntoLanguage
+Две буквы кода вашего родного языка (en и т. п.)
+=== q_voice_over_using_tts
+Включить озвучивание с помощью TTS
+=== q_text_input_field
+Разрешить поле ввода текста
+=== q_floating_panel
+Разрешить всплывающую панель при выделении текста
+=== q_play_when_hidden
+Воспроизводить, когда скрыто []
+=== q_playback_mode
+Режим воспроизведения: обратный порядок и повтор
+=== q_show_once
+Показывать один раз и больше не скрывать
+=== q_animation_upon_opening
+Анимация при открытии []
+=== q_add_AI
++ ИИ
+=== q_do_not_remove_parameters
+Настройки запроса к ИИ (не удаляйте параметры %%)
+=== q_aiUserLanguage
+Родной язык пользователя
+=== q_aiUserLearningLanguage
+Изучаемый пользователем язык
+=== q_aiTask1
+Описание задачи для ИИ
+=== q_aiTranslated
+Текст для перевода
+=== q_aiTask2
+Подробное описание задачи для ИИ
+=== q_About
+О программе
+=== q_Reset_Cloze_TTS_note_type
+Сбросить тип заметки «Cloze TTS-Input»
+=== q_askUser_Reset_Cloze_TTS_note_type
+Это действие вернет тип заметки «Cloze TTS-Input» к его исходному (стандартному) состоянию.
+
+Примечание: после этого при следующей синхронизации Anki потребуется полная синхронизация с AnkiWeb.
+
+Продолжить?
+=== q_tooltip_Reset_Cloze_TTS_note_type
+Тип заметки «Cloze TTS-Input» успешно сброшен.
+=== q_Reset_Cloze_TTS_note_type_styling
+Сбросить оформление (CSS) типа заметки «Cloze TTS-Input»
+=== q_askUser_Reset_Cloze_TTS_note_type_styling
+Это действие вернет оформление (CSS) типа заметки «Cloze TTS-Input» к его исходному (стандартному) состоянию.
+
+Продолжить?
+=== q_tooltip_Reset_Cloze_TTS_note_type_styling
+Оформление типа заметки «Cloze TTS-Input» успешно сброшено.
+=== q_The_file
+Файл
+=== q_was_not_found
+не удалось найти или корректно загрузить содержимое файла
+=== q_Config
+Конфигурация
+=== q_Config_for
+Настройки для
+=== q_Advanced
+Дополнительно
+=== q_Restore_Defaults
+Восстановить настройки по умолчанию
+=== q_Cancel
+Отмена
+=== q_Save
+Сохранить
+=== q_Invalid_Config_Please_fix
+Недопустимая конфигурация. Исправьте следующую проблему в редакторе расширенных настроек.
+=== q_Invalid_Config
+Недопустимая конфигурация
+=== q_Quit_Config
+Закрыть настройки
+=== q_Clear
+Очистить
+=== q_txtAuthors
+<p>
+    Автор модификации дополнения: <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
+    Версия дополнения: 1.17, дата: 2026-11-21<br>
+    <br>
+    Другие мои дополнения и колоды можно найти здесь: <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
+    <br>
+    Это дополнение является модификацией дополнения <a href="https://ankiweb.net/shared/info/1990296174" rel="noopener noreferrer">"Enhanced Cloze (for Anki 2.1)"</a>. Ознакомьтесь со всей информацией на его странице!<br>
+    <br>
+    Хочу выразить благодарность всем авторам, которые создают дополнения и программу Anki!
+    <hr>
+   Это дополнение автоматически устанавливает новый тип записей "Cloze TTS-Input".<br>
+Как следует из названия, он предоставляет как озвучивание с помощью TTS, так и возможность вводить текст непосредственно в поле для последующей проверки. Озвучивание может быть полезно при изучении языков, а ввод текста позволяет проверять правильность написания термина (или слова, если речь идёт об иностранном языке).<br>
+Добавленные функции можно настроить на вкладке "$q_add_mod$".<br>
+Обратите внимание: горячими клавишами не могут быть отдельные буквы, поскольку это будет мешать вводу текста!<br>
+Дополнительные настройки доступны в оформлении карточки, но для их изменения потребуются хотя бы базовые знания JavaScript и HTML. Если вы создадите копию этого типа записей, всё будет работать и без данного дополнения, однако само дополнение сможет управлять только типом записей "Cloze TTS-Input".
+    </p>

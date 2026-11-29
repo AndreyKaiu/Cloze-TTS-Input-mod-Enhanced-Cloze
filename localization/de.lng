@@ -1,0 +1,130 @@
+!!! === $ $ ; setting, block separator, variable start and end, comment start marker
+=== q_General
+Allgemein
+=== q_Border_Actions
+Randaktionen
+=== q_swapLeftAndRightBorderActions
+Aktionen am linken und rechten Rand vertauschen
+=== q_Cloze_Style
+Lückentext-Stil
+=== q_underlineRevealedPseudoClozes
+Aufgedeckte Pseudo-Lücken unterstreichen
+=== q_underlineRevealedGenuineClozes
+Aufgedeckte echte Lücken unterstreichen
+=== q_Cloze_Behavior
+Verhalten der Lücken
+=== q_showHintsForPseudoClozes
+Hinweise für Pseudo-Lücken anzeigen
+=== q_revealPseudoClozesByDefault
+Pseudo-Lücken standardmäßig aufdecken
+=== q_Auto_Scroll_to_relevant_cloze
+Automatisch zur relevanten Lücke scrollen
+=== q_scrollToClozeOnToggle
+Beim Umschalten zur Lücke scrollen
+=== q_animateScroll
+Scrollen animieren
+=== q_Shortcut
+Tastenkombination
+=== q_Shorcuts
+Tastenkombinationen
+=== q_revealNextGenuineClozeShortcut
+Tastenkombination zum Aufdecken der nächsten echten Lücke
+=== q_revealAllGenuineClozesShortcut
+Tastenkombination zum Aufdecken aller echten Lücken
+=== q_revealNextPseudoClozeShortcut
+Tastenkombination zum Aufdecken der nächsten Pseudo-Lücke
+=== q_revealAllPseudoClozesShortcut
+Tastenkombination zum Aufdecken aller Pseudo-Lücken
+=== q_add_mod
++ Mod
+=== q_googleTranslateIntoLanguage
+Zweistelliger Sprachcode deiner Muttersprache (z. B. en)
+=== q_voice_over_using_tts
+Sprachausgabe mit TTS aktivieren
+=== q_text_input_field
+Texteingabefeld zulassen
+=== q_floating_panel
+Schwebendes Fenster bei Textauswahl zulassen
+=== q_play_when_hidden
+Im ausgeblendeten Zustand abspielen []
+=== q_playback_mode
+Wiedergabemodus: rückwärts und wiederholen
+=== q_show_once
+Einmal anzeigen und nicht wieder ausblenden
+=== q_animation_upon_opening
+Animation beim Öffnen []
+=== q_add_AI
++ KI
+=== q_do_not_remove_parameters
+KI-Abfrageeinstellungen (%%-Parameter nicht entfernen)
+=== q_aiUserLanguage
+Muttersprache des Benutzers
+=== q_aiUserLearningLanguage
+Lernsprache des Benutzers
+=== q_aiTask1
+Aufgabenbeschreibung für die KI
+=== q_aiTranslated
+Zu übersetzender Text
+=== q_aiTask2
+Detaillierte Aufgabenbeschreibung für die KI
+=== q_About
+Über
+=== q_Reset_Cloze_TTS_note_type
+Notiztyp „Cloze TTS-Input“ zurücksetzen
+=== q_askUser_Reset_Cloze_TTS_note_type
+Dadurch wird der Notiztyp „Cloze TTS-Input“ auf seine Standardversion zurückgesetzt.
+
+Hinweis: Wenn du danach Anki synchronisierst, ist beim nächsten Mal eine vollständige Synchronisierung mit AnkiWeb erforderlich.
+
+Fortfahren?
+=== q_tooltip_Reset_Cloze_TTS_note_type
+Der Notiztyp „Cloze TTS-Input“ wurde erfolgreich zurückgesetzt.
+=== q_Reset_Cloze_TTS_note_type_styling
+Formatierung (CSS) des Notiztyps „Cloze TTS-Input“ zurücksetzen
+=== q_askUser_Reset_Cloze_TTS_note_type_styling
+Dadurch wird die Formatierung (CSS) des Notiztyps „Cloze TTS-Input“ auf ihre Standardversion zurückgesetzt.
+
+Fortfahren?
+=== q_tooltip_Reset_Cloze_TTS_note_type_styling
+Die Formatierung des Notiztyps „Cloze TTS-Input“ wurde erfolgreich zurückgesetzt.
+=== q_The_file
+Die Datei
+=== q_was_not_found
+wurde nicht gefunden oder ihr Inhalt konnte nicht korrekt geladen werden
+=== q_Config
+Konfiguration
+=== q_Config_for
+Konfiguration für
+=== q_Advanced
+Erweitert
+=== q_Restore_Defaults
+Standardeinstellungen wiederherstellen
+=== q_Cancel
+Abbrechen
+=== q_Save
+Speichern
+=== q_Invalid_Config_Please_fix
+Ungültige Konfiguration. Bitte behebe das folgende Problem im Editor für die erweiterten Konfigurationseinstellungen.
+=== q_Invalid_Config
+Ungültige Konfiguration
+=== q_Quit_Config
+Konfiguration verlassen
+=== q_Clear
+Leeren
+=== q_txtAuthors
+<p>
+    Autor der Add-on-Modifikation: <a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
+    Add-on-Version: 1.17, Datum: 2026-11-21<br>
+    <br>
+    Weitere meiner Add-ons und Kartendecks findest du hier: <a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
+    <br>
+    Dieses Add-on ist eine Modifikation des Add-ons <a href="https://ankiweb.net/shared/info/1990296174" rel="noopener noreferrer">"Enhanced Cloze (for Anki 2.1)"</a>. Lies dir dort alle Informationen durch!<br>
+    <br>
+    Ich möchte mich bei allen Autoren bedanken, die Add-ons und das Anki-Programm entwickeln!
+    <hr>
+   Dieses Add-on installiert automatisch den neuen Notiztyp „Cloze TTS-Input“.<br>
+Wie der Name schon sagt, bietet er sowohl eine TTS-Sprachausgabe als auch die Möglichkeit, direkt im Feld Text zur Überprüfung einzugeben. Die Sprachausgabe kann beim Sprachenlernen nützlich sein, während die Texteingabe es ermöglicht, die Schreibweise eines Begriffs (oder eines Wortes, wenn es sich um eine Fremdsprache handelt) zu überprüfen.<br>
+Die hinzugefügten Funktionen können im Tab "$q_add_mod$" konfiguriert werden.<br>
+Bitte beachte, dass Tastenkombinationen nicht nur aus einem einzelnen Buchstaben bestehen dürfen, da dies die Texteingabe beeinträchtigen würde!<br>
+Weitere Konfigurationsmöglichkeiten sind im Kartendesign verfügbar. Diese können jedoch nur von Personen angepasst werden, die zumindest über grundlegende Kenntnisse in JavaScript und HTML verfügen. Wenn du eine Kopie dieses Notiztyps erstellst, funktioniert alles auch ohne dieses Add-on. Das Add-on selbst kann jedoch ausschließlich den Notiztyp „Cloze TTS-Input“ verwalten.
+    </p>

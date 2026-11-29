@@ -1,0 +1,130 @@
+!!! === $ $ ; setting, block separator, variable start and end, comment start marker
+=== q_General
+常规
+=== q_Border_Actions
+边框操作
+=== q_swapLeftAndRightBorderActions
+交换左侧和右侧边框操作
+=== q_Cloze_Style
+填空样式
+=== q_underlineRevealedPseudoClozes
+为已显示的伪填空添加下划线
+=== q_underlineRevealedGenuineClozes
+为已显示的真实填空添加下划线
+=== q_Cloze_Behavior
+填空行为
+=== q_showHintsForPseudoClozes
+显示伪填空的提示
+=== q_revealPseudoClozesByDefault
+默认显示伪填空
+=== q_Auto_Scroll_to_relevant_cloze
+自动滚动到相关填空
+=== q_scrollToClozeOnToggle
+切换填空时滚动到该填空
+=== q_animateScroll
+启用滚动动画
+=== q_Shortcut
+快捷键
+=== q_Shorcuts
+快捷键
+=== q_revealNextGenuineClozeShortcut
+显示下一个真实填空的快捷键
+=== q_revealAllGenuineClozesShortcut
+显示所有真实填空的快捷键
+=== q_revealNextPseudoClozeShortcut
+显示下一个伪填空的快捷键
+=== q_revealAllPseudoClozesShortcut
+显示所有伪填空的快捷键
+=== q_add_mod
++ mod
+=== q_googleTranslateIntoLanguage
+母语语言代码的两个字符（例如 en）
+=== q_voice_over_using_tts
+启用 TTS 语音朗读
+=== q_text_input_field
+允许使用文本输入框
+=== q_floating_panel
+允许选中文本时显示浮动面板
+=== q_play_when_hidden
+隐藏时播放 []
+=== q_playback_mode
+播放模式：倒放和重复
+=== q_show_once
+仅显示一次，之后不再隐藏
+=== q_animation_upon_opening
+打开时播放动画 []
+=== q_add_AI
++ AI
+=== q_do_not_remove_parameters
+AI 查询设置（请勿删除 %% 参数）
+=== q_aiUserLanguage
+用户的母语
+=== q_aiUserLearningLanguage
+用户正在学习的语言
+=== q_aiTask1
+AI 任务描述
+=== q_aiTranslated
+待翻译文本
+=== q_aiTask2
+AI 任务的详细描述
+=== q_About
+关于
+=== q_Reset_Cloze_TTS_note_type
+重置 'Cloze TTS-Input' 笔记类型
+=== q_askUser_Reset_Cloze_TTS_note_type
+这将把 'Cloze TTS-Input' 笔记类型重置为默认版本。
+
+注意：执行此操作后，下次同步 Anki 时需要与 AnkiWeb 进行完整同步。
+
+是否继续？
+=== q_tooltip_Reset_Cloze_TTS_note_type
+已成功重置 'Cloze TTS-Input' 笔记类型。
+=== q_Reset_Cloze_TTS_note_type_styling
+重置 'Cloze TTS-Input' 笔记类型的样式（css）
+=== q_askUser_Reset_Cloze_TTS_note_type_styling
+这将把 'Cloze TTS-Input' 笔记类型的样式（css）重置为默认版本。
+
+是否继续？
+=== q_tooltip_Reset_Cloze_TTS_note_type_styling
+已成功重置 'Cloze TTS-Input' 笔记类型的样式。
+=== q_The_file
+文件
+=== q_was_not_found
+未找到，或者无法正确加载文件内容
+=== q_Config
+配置
+=== q_Config_for
+配置：
+=== q_Advanced
+高级
+=== q_Restore_Defaults
+恢复默认设置
+=== q_Cancel
+取消
+=== q_Save
+保存
+=== q_Invalid_Config_Please_fix
+配置无效。请在高级配置编辑器中修复以下问题。
+=== q_Invalid_Config
+配置无效
+=== q_Quit_Config
+退出配置
+=== q_Clear
+清除
+=== q_txtAuthors
+<p>
+    插件修改作者：<a href="https://github.com/AndreyKaiu" rel="noopener noreferrer">https://github.com/AndreyKaiu</a><br>
+    插件版本：1.17，日期：2026-11-21<br>
+    <br>
+    在这里查看我的其他插件和牌组：<a href="https://ankiweb.net/shared/by-author/1188253433" rel="noopener noreferrer">https://ankiweb.net/shared/by-author/1188253433</a><br>
+    <br>
+    此插件是对插件 <a href="https://ankiweb.net/shared/info/1990296174" rel="noopener noreferrer">"Enhanced Cloze (for Anki 2.1)"</a> 的修改版本。请阅读原插件中的所有信息！<br>
+    <br>
+    我谨向所有制作插件以及开发 Anki 程序的作者表示感谢！
+    <hr>
+   此插件会自动安装新的 "Cloze TTS-Input" 笔记类型。<br>
+顾名思义，它同时提供 TTS 语音朗读功能，以及直接在输入框中输入文本进行验证的功能。语音朗读在语言学习中可能很有用，而文本输入则可以帮助你检查术语的拼写（如果是外语，也可以检查单词的拼写）。<br>
+新增功能可以在 "$q_add_mod$" 选项卡中进行配置。<br>
+请注意，快捷键不能只设置为一个字母，否则会干扰文本输入！<br>
+卡片设计中还提供了其他配置选项，但这些选项需要用户至少具备一些 JavaScript 和 HTML 基础知识才能自定义。如果你创建此笔记类型的副本，即使没有安装此插件，所有功能也能正常运行；但是，插件本身只能管理 "Cloze TTS-Input" 笔记类型。
+    </p>

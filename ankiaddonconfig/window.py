@@ -8,6 +8,7 @@ from aqt.utils import tooltip, showText, saveGeom, restoreGeom
 from PyQt6.QtWidgets import QPlainTextEdit
 
 from .errors import InvalidConfigValueError
+from ..localization.lang import q
 
 if TYPE_CHECKING:
     from .manager import ConfigManager
@@ -25,8 +26,8 @@ class ConfigWindow(QDialog):
         self._on_save_hook: List[Callable[[], None]] = []
         self._on_close_hook: List[Callable[[], None]] = []
         self.geom_key = f"addonconfig-{conf.addon_name}"
-
-        self.setWindowTitle(f"Config for {conf.addon_name}")
+        q_Config_for = q("q_Config_for")
+        self.setWindowTitle(f"{q_Config_for} {conf.addon_name}")
         self.setup()
 
     def setup(self) -> None:
@@ -44,21 +45,21 @@ class ConfigWindow(QDialog):
         self.setup_buttons(self.btn_layout)
 
     def setup_buttons(self, btn_box: "ConfigLayout") -> None:
-        self.advanced_btn = QPushButton("Advanced")
+        self.advanced_btn = QPushButton(q("q_Advanced"))
         self.advanced_btn.clicked.connect(self.on_advanced)
         btn_box.addWidget(self.advanced_btn)
 
-        self.reset_btn = QPushButton("Restore Defaults")
+        self.reset_btn = QPushButton(q("q_Restore_Defaults"))
         self.reset_btn.clicked.connect(self.on_reset)
         btn_box.addWidget(self.reset_btn)
 
         btn_box.addStretch(1)
 
-        self.cancel_btn = QPushButton("Cancel")
+        self.cancel_btn = QPushButton(q("q_Cancel"))
         self.cancel_btn.clicked.connect(self.on_cancel)
         btn_box.addWidget(self.cancel_btn)
 
-        self.save_btn = QPushButton("Save")
+        self.save_btn = QPushButton(q("q_Save"))
         self.save_btn.setDefault(True)
         self.save_btn.setShortcut("Ctrl+Return")
         self.save_btn.clicked.connect(self.on_save)
@@ -71,13 +72,13 @@ class ConfigWindow(QDialog):
         except Exception as e:
             advanced = self.advanced_window()
             dial, bbox = showText(
-                "Invalid Config. Please fix the following issue in the advanced config editor. \n\n"
+                f"{q("q_Invalid_Config_Please_fix")} \n\n"
                 + str(e),
-                title="Invalid Config",
+                title=q("q_Invalid_Config"),
                 parent=advanced,
                 run=False,
             )
-            button = QPushButton("Quit Config")
+            button = QPushButton(q("q_Quit_Config"))
             bbox.addButton(button, QDialogButtonBox.ButtonRole.DestructiveRole)
             bbox.button(QDialogButtonBox.StandardButton.Close).setDefault(True)
 
@@ -528,7 +529,7 @@ class ConfigLayout(QBoxLayout):
         def on_shortcut_clear_btn_click() -> None:
             edit.clear()
 
-        shortcut_clear_btn = QPushButton("Clear")
+        shortcut_clear_btn = QPushButton(q("q_Clear"))
         shortcut_clear_btn.setSizePolicy(
             QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
         )
