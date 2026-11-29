@@ -25,7 +25,7 @@ Starting with version 1.17, many changes have been introduced:
 - The option to set various goals—ranging from simple to complex—lets you tailor the flashcard to your current stage of study.
 - The ability to temporarily hide specific parts of an image, similar to how you might mask text (simply select an image—along with any surrounding text—and click the button provided by the "Simple Image Occlusion" add-on).
 
-See below for a description of what was included in previous versions:
+**See below for a description of what was included in previous versions:**
 
 The buttons at the very bottom serve the following purposes: Read the entire test or a marked section of the text aloud at a set speed and in a set TTS language; enable or disable TTS; clear all input fields; enable or disable text input mode; and close all "close" fields (so you can retest your knowledge).
 
@@ -98,6 +98,14 @@ They finally asked to move the AI ​​settings to a separate tab. This is for 
 <img width="779" height="779" alt="image" src="https://github.com/user-attachments/assets/79a59379-3113-4ad5-b060-5e0b9a40ab37" />
 
 Fixed a bug with updating fields.
+
+**Added since version 1.17, date: 2026-11-29**
+
+The settings for this add-on could previously be found under "Tools" -> "Cloze TTS-Input". Since translations into several languages ​​(11 in total) are now available, the name might appear slightly different—though "Cloze TTS-Input" itself should still be present.
+
+You may have noticed a slight change in the button design. A "👂" button has been added, allowing you to identify words by ear. Other buttons have been included that not only collapse or expand the `[]` block, but—when long-pressed—can also hide the text itself, making it easier to test your recall of the entire piece of information. Additionally, a dedicated settings button has been added, housing several further configuration options.
+
+
 
 
 #### ATTENTION!
