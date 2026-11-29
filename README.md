@@ -5,6 +5,20 @@ First, read everything on the add-on page ["Enhanced Cloze (for Anki 2.1)"](http
 
 The add-on was tested in Anki version 26.09.4 (QT6) on Windows 10. It was also verified in the web version (ankiuser.net — where the site itself undergoes slight changes for the dark theme) and in the AnkiDroid app. Its appearance was checked in both light and dark themes.
 
+You can quickly test it in HTML format here: [andreykaiu.github.io/Cloze-TTS-Input-mod-Enhanced-Cloze](https://andreykaiu.github.io/Cloze-TTS-Input-mod-Enhanced-Cloze/)
+
+The cards from the examples above look like this:
+
+<img width="896" height="901" alt="1" src="https://github.com/user-attachments/assets/d48a09c5-00ea-40b9-b43f-a0ef19b41ff9" />
+
+<img width="1327" height="896" alt="2" src="https://github.com/user-attachments/assets/cdba6bf1-13df-4916-8483-2e66e79ba2af" />
+
+
+
+
+
+
+
 <img width="480" alt="1" src="https://github.com/user-attachments/assets/0450dda2-f68e-4e22-86d1-eb127d1e2565" />
 
 You'll be shown a text with "close" fields for entering text (click in the middle) or opening it (click on the edges). A title or number may be displayed at the top to make it clear what you're studying. If a link to a source is provided, clicking on the title will open the website or PDF file on the relevant page. To avoid distractions from studying, the title and information below are grayed out. "Note" and other fields appear below to inform you that turning the card over will take you to that information.
