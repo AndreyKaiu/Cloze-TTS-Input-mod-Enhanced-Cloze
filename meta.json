@@ -1,8 +1,8 @@
 {
     "name": "Cloze TTS-Input mod Enhanced Cloze",
-    "mod": 1795938312,
+    "mod": 1796575235,
     "min_point_version": 250902,
-    "max_point_version": 260940,
+    "max_point_version": 260950,
     "branch_index": 0,
     "disabled": false,
     "conflicts": ["1990296174", "Enhanced Cloze for Anki 21"],
