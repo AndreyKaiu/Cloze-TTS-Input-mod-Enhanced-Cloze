@@ -113,6 +113,11 @@ Please excuse any potential errors. I cannot guarantee that everything will work
 
 Don’t be afraid to ask questions if you can’t find something or don’t understand a part of the user manual (which is included on the card itself). It’s possible that someone else will see your question, which might save them from having to send me the same inquiry via email.
 
+**Added since version 1.18, date: 2026-12-06**
+
+Fixed an issue where text would be hidden if it was wrapped in a block-level element such as 'div', 'p', or certain others.
+
+
 
 #### ATTENTION!
 If you previously installed this addon, then go to the menu "Tools" -> "Cloze TTS-Input" and click on the "Reset" item
@@ -129,6 +134,8 @@ I don't get notified of your reviews, and properly troubleshooting an issue thro
 
 
 #### VERSIONS
+- 1.18, date: 2026-12-06. Fixed an issue where text would be hidden if it was wrapped in a block-level element such as 'div', 'p', or certain others.
+- 1.17, date: 2026-11-29. Many changes in both the design and the method of study.
 - 1.16, date: 2026-08-02. AI settings in a separate tab.
 - 1.15, date: 2026-08-02. The design has been updated. The ability to voice a field before opening it has been added. The ability to voice a TTS in reverse, repeating twice (a method for better memorization) has been added. Image viewing is now possible in larger sizes.
 - 1.14, date: 2026-07-15. First release. The number is from the modified addon.
