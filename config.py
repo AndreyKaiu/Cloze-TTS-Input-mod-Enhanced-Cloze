@@ -117,8 +117,8 @@ def _general_tab(conf_window: ConfigWindow) -> None:
     tabA = conf_window.add_tab(q("q_About"))
     txtAuthors = q("q_txtAuthors")
     # update for new versions and in the file "Cloze_TTS_Input_Front_Side.html"
-    txtAuthors = txtAuthors.replace("1.17", "1.17") 
-    txtAuthors = txtAuthors.replace("2026-11-21", "2026-11-28")
+    txtAuthors = txtAuthors.replace("1.17", "1.18") 
+    txtAuthors = txtAuthors.replace("2026-11-21", "2026-12-06")
     tabA.text(txtAuthors, bold=False, html=True, multiline=True)
     
     tabA.stretch()

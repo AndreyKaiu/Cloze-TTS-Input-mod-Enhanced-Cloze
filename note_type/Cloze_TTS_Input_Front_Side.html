@@ -1,4 +1,4 @@
-<!-- VERSION 1.17 mod kaiu -->
+<!-- VERSION 1.18 mod kaiu -->
 <script>
 var scrollToClozeOnToggle=true
 var animateScroll=false
@@ -3318,58 +3318,85 @@ if (!window._stopALLSpeakInitialized) {
 
         
         function wrapPlaintext(root = document.getElementById('enhanced-clozes')) {
-            if (!root) return;            
+            if (!root) return;
+            
+            const BLOCK_ELEMENTS = [
+                'DIV', 'P', 'BLOCKQUOTE', 'PRE', 'ADDRESS',
+                'ARTICLE', 'SECTION', 'ASIDE',
+                'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+                'LI', 'DT', 'DD'
+            ];
         
-            const nodes = Array.from(root.childNodes);
-            let plaintext = null;
-        
-            for (let i = 0; i < nodes.length; i++) {
-                const node = nodes[i];
-        
-                if (
-                    node.nodeType === Node.ELEMENT_NODE &&
-                    (node.matches('.genuine-cloze') || node.matches('.pseudo-cloze'))
-                ) {
-                    plaintext = null;
-                    continue;
-                }
-        
-                // If it’s a <br>, we check whether there is any non-empty text following it.
-                if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'BR') {
-                    let hasTextAfterBr = false;
-        
-                    for (let j = i + 1; j < nodes.length; j++) {
-                        const next = nodes[j];
-        
-                        // The next cloze terminates the search
-                        if (
-                            next.nodeType === Node.ELEMENT_NODE &&
-                            (next.matches('.genuine-cloze') || next.matches('.pseudo-cloze'))
-                        ) {
-                            break;
-                        }
-        
-                        if (next.textContent.trim() !== '') {
-                            hasTextAfterBr = true;
-                            break;
-                        }
-                    }
-        
-                    if (hasTextAfterBr) {
+            function processContainer(container) {
+                const nodes = Array.from(container.childNodes);
+                let plaintext = null;
+                for (let i = 0; i < nodes.length; i++) {
+                    const node = nodes[i];
+                    // Cloze elements remain outside plaintext
+                    if (
+                        node.nodeType === Node.ELEMENT_NODE &&
+                        (
+                            node.matches('.genuine-cloze, .pseudo-cloze') ||
+                            node.matches('.plaintext')
+                        )
+                    ) {
                         plaintext = null;
-                        continue; // <br> remains outside of plaintext
+                        continue;
                     }
-                }
         
-                // Create a new wrapper if necessary
-                if (!plaintext) {
-                    plaintext = document.createElement('span');
-                    plaintext.className = 'plaintext';
-                    root.insertBefore(plaintext, node);
-                }
+                    // Nested DIV: process its contents independently
+                    if (
+                        node.nodeType === Node.ELEMENT_NODE &&
+                        BLOCK_ELEMENTS.includes(node.tagName)
+                    ) {
+                        plaintext = null;
+                        processContainer(node);
+                        continue;
+                    }
         
-                plaintext.appendChild(node);
+                    // BR separates plaintext if there is non-empty text after it
+                    if (
+                        node.nodeType === Node.ELEMENT_NODE &&
+                        node.tagName === 'BR'
+                    ) {
+        
+                        let hasTextAfterBr = false;
+                        for (let j = i + 1; j < nodes.length; j++) {
+                            const next = nodes[j];
+                            if (
+                                next.nodeType === Node.ELEMENT_NODE &&
+                                (
+                                    next.matches('.genuine-cloze, .pseudo-cloze') ||                                    
+                                    BLOCK_ELEMENTS.includes(next.tagName)
+                                )
+                            ) {
+                                break;
+                            }
+        
+                            if (next.textContent.trim() !== '') {
+                                hasTextAfterBr = true;
+                                break;
+                            }
+                        }
+        
+                        if (hasTextAfterBr) {
+                            plaintext = null;
+                            continue;
+                        }
+                    }
+        
+                    // Create a new wrapper if necessary
+                    if (!plaintext) {
+                        plaintext = document.createElement('span');
+                        plaintext.className = 'plaintext';
+                        container.insertBefore(plaintext, node);
+                    }
+        
+                    plaintext.appendChild(node);
+                }
             }
+        
+            processContainer(root);
         }
         
         
@@ -9117,4 +9144,4 @@ stopSpeak();
 
 </script>
 
-<!-- ENDVERSION 1.17 mod kaiu -->
+<!-- ENDVERSION 1.18 mod kaiu -->

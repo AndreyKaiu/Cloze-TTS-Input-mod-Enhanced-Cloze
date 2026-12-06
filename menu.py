@@ -6,6 +6,7 @@
 #            2019 Hyun Woo Park (phu54321@naver.com)
 #            2021 Jakub Fidler
 #            (for the included js see the top of these files)
+# 2026 - kaiu: https://github.com/AndreyKaiu/Cloze-TTS-Input-mod-Enhanced-Cloze
 
 
 from aqt import mw
